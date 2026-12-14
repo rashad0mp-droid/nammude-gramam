@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Nammude Gramam</title>
+<meta name="claude:search" content="A walkable 3D Kerala village for kids to explore and learn in. Walk a character through streets, paddy fields, coconut groves, a river, a dam and backwaters; turn a time wheel and a season wheel to see monsoon rain, dry summers and night lights; run the dam's spillway and power house; find knowledge stars and finish quests. Illustrated learning-card tours explain the water cycle, dams, hydroelectric power, rice farming, wells, day and night, coconut palms and backwaters. A low-poly educational open-world game, like a village simulator.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f6b3a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fbf4e2,#13251c);--paper2:light-dark(#f3e7c6,#1b3326);--ink:light-dark(#1d2a24,#f4ecd4);--muted:light-dark(#5f6656,#b8b39c);--gold:#c9952b;--leaf:#2f6b3a;--lat:#b4532a;--teal:#1f6f73;--line:light-dark(#e2d2a6,#2f4b3b);--glass:light-dark(rgba(251,244,226,.92),rgba(19,37,28,.9))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1a14;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+h1,h2,h3,.disp{font-family:"Baloo Chettan 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kasavu{background:linear-gradient(var(--gold),var(--gold)) top/100% 4px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 8px/100% 2px no-repeat,var(--paper)}
+.panel{position:fixed;z-index:30;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:22px 20px 18px}
+.btn{background:var(--leaf);color:#fff8e6;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:800}
+.btn.alt{background:var(--paper2);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#22180a}
+.ml{font-family:"Baloo Chettan 2",sans-serif;color:var(--muted);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<style>
+#start[hidden]{display:none}
+#start{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 100%,#2f6b3a 0,#1f4a35 40%,#0f2219 100%);padding:16px}
+#start .card{max-width:560px;width:100%;text-align:center;border-radius:24px;padding:34px 26px 26px;background:var(--paper);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#start h1{font-size:clamp(38px,8vw,56px);color:var(--leaf)}
+#start .ml{font-size:24px;margin:2px 0 12px}
+#start p{margin:0 auto 18px;max-width:44ch;color:var(--muted)}
+#start .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;color:var(--muted);margin-top:16px}
+#start kbd{font:700 12px Nunito;background:var(--paper2);border-radius:6px;padding:2px 7px;color:var(--ink)}
+#start svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto 14px}
+#go{font-size:20px;padding:14px 30px}
+#go[disabled]{opacity:.6}
+</style>
+<div id="start"><div class="card kasavu">
+<svg viewBox="0 0 420 120" aria-hidden="true"><rect width="420" height="120" rx="14" fill="#f2a25c"/><circle cx="330" cy="70" r="26" fill="#fff1c4"/><path d="M0 70 70 30 130 62 190 24 260 64 330 40 420 72V120H0Z" fill="#3f6b3f"/><path d="M0 92Q110 80 210 94T420 90V120H0Z" fill="#1f6f73"/><g fill="#2b4f2a"><path d="M60 96 62 58 64 96Z"/><path d="M150 98 153 52 156 98Z"/><path d="M360 98 362 62 364 98Z"/></g><g fill="#3f7f2c"><ellipse cx="62" cy="58" rx="16" ry="5"/><ellipse cx="153" cy="52" rx="18" ry="6"/><ellipse cx="362" cy="62" rx="14" ry="5"/></g><path d="M220 96h40l6-12h-52Z" fill="#b5532f"/><rect x="224" y="96" width="32" height="10" fill="#f3efe4"/></svg>
+<h1>Nammude Gramam</h1>
+<div class="ml">നമ്മുടെ ഗ്രാമം · Our village</div>
+<p>Walk around a Kerala village. Turn the time and season wheels, run the dam, find the 12 knowledge stars, and open learning cards to see how things work.</p>
+<button id="go" class="btn gold" disabled>Building the village…</button>
+<div id="inst" hidden style="margin-top:12px"><button id="instB" class="btn alt">Install as an app</button></div>
+<p id="iosH" hidden style="margin:12px auto 0;font-size:14px">On iPhone: tap Share, then “Add to Home Screen”.</p>
+<div class="keys"><span><kbd>W A S D</kbd> walk</span><span><kbd>Shift</kbd> run</span><span><kbd>Space</kbd> jump</span><span><kbd>E</kbd> talk or use</span><span>drag to look around</span><span><kbd>L</kbd> learning cards</span></div>
+</div></div>
+
+<style>
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none}
+#hud>*{pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.18);min-height:40px}
+#tl{position:absolute;left:14px;top:14px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 220px)}
+#tl .brand{font-family:"Baloo Chettan 2";font-size:18px;color:var(--leaf)}
+#tl .brand span{font-size:14px;color:var(--muted)}
+#starChip b,#bQuest b{color:var(--gold)}
+#tr{position:absolute;right:14px;top:14px;text-align:center}
+#mini{width:170px;height:170px;border-radius:50%;border:4px solid var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.3);display:block;background:#2b4f2a}
+#tr .cmp{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000;margin-top:4px;padding:0 6px}
+#place{font:800 13px Nunito;color:#fff;text-shadow:0 1px 4px #000;margin-top:2px}
+#wheels{position:absolute;left:14px;bottom:14px;display:flex;gap:12px}
+.wheel{position:relative;width:150px;background:var(--glass);border-radius:22px;padding:8px 8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
+.wheel svg{width:134px;height:134px;display:block;touch-action:none;cursor:grab}
+.wheel .ctr{position:absolute;left:8px;top:8px;width:134px;height:134px;display:grid;place-content:center;pointer-events:none;line-height:1.1}
+.wheel .big{font:800 19px "Baloo Chettan 2"}
+.wheel .sm{font-size:11px;font-weight:800;color:var(--muted);max-width:80px;margin:auto}
+.wheel .lab{font-size:12px;font-weight:800;margin-top:4px;display:flex;justify-content:center;align-items:center;gap:6px}
+.wheel .lab button{background:var(--paper2);border-radius:8px;padding:2px 8px;font-size:12px;min-height:26px}
+#bc{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+#prompt{background:#1d2a24;color:#fff8e6;border-radius:12px;padding:8px 14px;font-weight:800;opacity:0;transition:opacity .2s;white-space:nowrap}
+#prompt.on{opacity:1}
+#prompt kbd{background:var(--gold);color:#22180a;border-radius:6px;padding:1px 7px;margin-right:6px;font:800 13px Nunito}
+.bar{display:flex;gap:8px}
+.bar .btn{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#speedo[hidden]{display:none}#speedo{position:absolute;right:14px;bottom:110px;font-size:15px}#speedo b{font:800 26px 'Baloo Chettan 2';color:var(--lat)}
+#pad{position:absolute;left:18px;bottom:18px;width:130px;height:130px;border-radius:50%;background:rgba(255,248,230,.18);border:2px solid rgba(255,248,230,.5);display:none;touch-action:none}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,248,230,.85)}
+#acts{position:absolute;right:18px;bottom:22px;display:none;flex-direction:column;gap:10px;align-items:flex-end}
+#acts button{width:64px;height:64px;border-radius:50%;background:rgba(29,42,36,.75);color:#fff;font-weight:800;font-size:13px;touch-action:none}
+#acts #aUse{background:var(--gold);color:#22180a;width:76px;height:76px;font-size:15px}
+#acts #aRun.on{background:var(--lat)}
+body.touch #pad,body.touch #acts{display:flex}
+body.touch #pad{display:block}
+body.touch #wheels{left:auto;right:14px;bottom:auto;top:230px;flex-direction:column;transform-origin:top right;transform:scale(.72)}
+body.touch #bc{bottom:12px}
+body.touch #bc{left:14px;top:118px;bottom:auto;transform:none;align-items:flex-start}
+body.touch #bc .bar{flex-direction:column;gap:6px}
+body.touch #bc .bar .btn{padding:6px 12px;font-size:13px;min-height:40px}
+body.touch #prompt{position:fixed;left:50%;transform:translateX(-50%);bottom:165px}
+body.touch #speedo{right:auto;left:18px;bottom:160px}
+@media (max-width:520px){#tl .brand,#cardChip{display:none}#tl .chip{min-height:34px;padding:5px 11px;font-size:14px}}
+@media (max-width:700px){#mini{width:120px;height:120px}#tl{max-width:calc(100% - 150px)}#tl .brand span{display:none}#bc .bar .btn{padding:8px 10px;font-size:14px}body.touch #wheels{top:175px;transform:scale(.62)}}
+</style>
+<div id="hud" hidden>
+ <div id="tl">
+  <div class="chip brand">Nammude Gramam <span>നമ്മുടെ ഗ്രാമം</span></div>
+  <button class="chip" id="bQuest">Quests <b id="qCount">0/3</b></button>
+  <div class="chip" id="starChip">Stars <b id="sCount">0/12</b></div>
+  <div class="chip" id="cardChip">Cards <b id="cCount">0/9</b></div>
+ </div>
+ <div id="tr"><canvas id="mini" width="170" height="170"></canvas><div class="cmp"><span>W · sea</span><span>N ↑</span><span>E · hills</span></div><div id="place"></div></div>
+ <div id="wheels"><div class="wheel" id="wTime"></div><div class="wheel" id="wSeason"></div></div>
+ <div id="bc"><div id="prompt"></div><div class="bar"><button class="btn gold" id="bLearn">Learning cards</button><button class="btn" id="bDam">Dam control</button><button class="btn alt" id="bSound">Sound off</button></div></div>
+ <div id="speedo" class="chip" hidden></div>
+ <div id="pad"><div id="knob"></div></div>
+ <div id="acts"><button id="aJump">Jump</button><button id="aRun">Run</button><button id="aUse">Use</button></div>
+</div>
+
+<style>
+#dam{right:14px;top:50%;transform:translateY(-50%);width:330px;max-height:calc(100vh - 40px);overflow:auto}
+#dam h3{font-size:24px;color:var(--teal)}
+#dam .row{display:flex;gap:14px;margin-top:12px}
+.gauge{position:relative;width:54px;height:190px;border-radius:12px;background:linear-gradient(#e8dcc0,#cdbd94);overflow:hidden;flex:none;border:2px solid var(--line)}
+.gauge .w{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#3aa0a6,#1f6f73);transition:height .3s}
+.gauge .red{position:absolute;left:0;right:0;height:3px;background:#d43c2f}
+.gauge .red::after{content:"red line";position:absolute;right:2px;top:-14px;font-size:9px;font-weight:800;color:#d43c2f}
+.stats{flex:1;display:grid;gap:6px;font-size:14px;align-content:start}
+.stats div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.stats b{font-variant-numeric:tabular-nums}
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.gates button{min-height:44px;border-radius:10px;background:var(--paper2);font-weight:800}
+.gates button.open{background:var(--teal);color:#fff}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-weight:800}
+.tog{width:64px;height:34px;border-radius:999px;background:#bdb39a;position:relative}
+.tog::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.tog.on{background:var(--leaf)}.tog.on::after{left:34px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{margin-top:10px;border-radius:10px;padding:8px 10px;font-weight:800;font-size:14px;background:#e9f3e6;color:#24522c}
+.warn.bad{background:#fbe1dc;color:#9c2a1e}
+.prog{height:10px;border-radius:6px;background:var(--paper2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--gold);width:0}
+.x{position:absolute;right:10px;top:12px;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:800;color:var(--muted)}
+</style>
+<div id="dam" class="panel kasavu" hidden>
+ <button class="x" data-close="dam" aria-label="Close">×</button>
+ <h3>Dam control room</h3><div class="ml">അണക്കെട്ട് നിയന്ത്രണം</div>
+ <div class="row"><div class="gauge"><div class="w" id="gW"></div><div class="red" id="gRed"></div></div>
+ <div class="stats"><div>Water level <b id="dLvl"></b></div><div>Rain coming in <b id="dIn"></b></div><div>Water let out <b id="dOut"></b></div><div>River below <b id="dRiv"></b></div><div>Electricity <b id="dPow"></b></div></div></div>
+ <div class="sw">Run by Meera (auto) <button class="tog" id="tAuto" aria-label="Automatic"></button></div>
+ <div style="margin-top:10px;font-weight:800">Spillway shutters</div>
+ <div class="gates" id="gates"></div>
+ <div class="sw">Turbine in power house <button class="tog" id="tTurb" aria-label="Turbine"></button></div>
+ <div id="dWarn" class="warn"></div>
+ <div id="qBox" hidden><div style="font-weight:800;margin-top:10px">Monsoon guardian: keep it safe for 60 s</div><div class="prog"><i id="qProg"></i></div></div>
+ <div class="note">Opening shutters lets water out of the reservoir. Open too few and the dam overfills; open too many and the village floods.</div>
+</div>
+
+<style>
+#quests{left:14px;top:66px;width:340px;max-height:calc(100vh - 90px);overflow:auto}
+#quests h3{font-size:24px}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q h4{margin:0;font:800 16px Nunito;display:flex;justify-content:space-between;gap:8px}
+.q .st{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--paper2);white-space:nowrap}
+.q .st.done{background:var(--leaf);color:#fff}.q .st.on{background:var(--gold);color:#22180a}
+.q p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+#dialog{left:50%;bottom:110px;transform:translateX(-50%);width:min(560px,calc(100% - 28px))}
+#dialog .who{font:800 22px "Baloo Chettan 2";color:var(--lat)}
+#dialog .txt{margin:6px 0 14px}
+#dialog .acts{display:flex;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);z-index:40;background:#1d2a24;color:#fff8e6;border-radius:14px;padding:10px 16px;max-width:min(520px,calc(100% - 28px));font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+#toast b{color:var(--gold)}
+</style>
+<div id="quests" class="panel kasavu" hidden><button class="x" data-close="quests" aria-label="Close">×</button><h3>Quests</h3><div class="ml">ദൗത്യങ്ങൾ</div><div id="qList"></div></div>
+<div id="dialog" class="panel kasavu" hidden><div class="who" id="dWho"></div><div class="txt" id="dTxt"></div><div class="acts" id="dActs"></div></div>
+<div id="toast"></div>
+
+<style>
+#deck{position:fixed;inset:0;z-index:35;background:rgba(10,22,16,.72);backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+#deck[hidden]{display:none}
+#deck header{text-align:center;color:#fff8e6;padding:0 16px 10px}
+#deck header h2{font-size:clamp(30px,5vw,44px)}
+#deck header p{margin:4px 0 0;color:#d9cfb0}
+.cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px max(16px,calc(50% - 130px));scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.lc{flex:none;width:260px;scroll-snap-align:center;border-radius:20px;background:var(--paper);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4);text-align:left;transition:transform .25s;display:flex;flex-direction:column}
+.lc:hover,.lc:focus-visible{transform:translateY(-8px) rotate(-1deg)}
+.lc .art{height:170px;display:grid;place-items:center;position:relative}
+.lc .art svg{width:88%;height:auto}
+.lc .num{position:absolute;left:12px;top:10px;font:800 12px Nunito;color:#fff8e6;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 9px}
+.lc .done{position:absolute;right:12px;top:10px;font:800 12px Nunito;background:var(--gold);color:#22180a;border-radius:999px;padding:2px 9px}
+.lc .body{padding:14px 16px 16px;border-top:6px double var(--gold);flex:1;display:flex;flex-direction:column}
+.lc h3{font-size:24px}
+.lc .ml{font-size:16px}
+.lc p{margin:8px 0 0;font-size:14px;color:var(--muted);flex:1}
+.lc .go{margin-top:12px;font-weight:800;color:var(--leaf)}
+.dnav{display:flex;justify-content:center;gap:10px}
+</style>
+<div id="deck" hidden>
+ <header><h2>Learning cards</h2><p>Pick a card. The village plays it out for you, step by step.</p></header>
+ <div class="cards" id="cards"></div>
+ <div class="dnav"><button class="btn alt" id="dPrev">Previous</button><button class="btn alt" id="dLang">English</button><button class="btn gold" id="dClose">Back to the village</button><button class="btn alt" id="dNext">Next</button></div>
+</div>
+
+<style>
+#tour{position:fixed;inset:0;z-index:25;pointer-events:none}
+#tour[hidden]{display:none}
+.lb{position:absolute;left:0;right:0;height:7vh;background:#000;transition:transform .7s}
+.lb.t{top:0;transform:translateY(-100%)}.lb.b{bottom:0;transform:translateY(100%)}
+#tour.on .lb{transform:none}
+#chap{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff8e6;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);opacity:0;transition:opacity .6s}
+#chap.on{opacity:1}
+#chap small{font:800 14px Nunito;letter-spacing:.02em;color:#f0d48a}
+#chap h2{font-size:clamp(40px,8vw,72px);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+#chap .ml{color:#f3e7c6;font-size:clamp(20px,3vw,28px)}
+#cap{position:absolute;left:max(16px,4vw);bottom:calc(7vh + 14px);width:min(560px,calc(100% - 32px));pointer-events:auto;border-radius:18px;padding:20px 20px 16px;background:var(--paper);box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;transform:translateY(20px);transition:.5s}
+#cap.on{opacity:1;transform:none}
+#cap .k{font:800 13px Nunito;color:var(--lat)}
+#cap h3{font-size:26px;margin:2px 0 6px}
+#cap .t{font-size:17px}
+#cap .dia{margin:10px 0 0;background:var(--paper2);border-radius:12px;padding:8px}
+#cap .dia:empty{display:none}
+#cap .dia svg{width:100%;height:auto;display:block;max-height:170px}
+#cap .ctl{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+#cap .dots{display:flex;gap:5px;flex-basis:100%;margin-bottom:2px}#cap .ctl .btn{padding:8px 12px;font-size:15px}
+#cap .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+#cap .dots i.on{background:var(--gold);width:22px;border-radius:6px}
+#cap .opts{display:grid;gap:8px;margin-top:10px}
+#cap .opts button{text-align:left;background:var(--paper2);border-radius:12px;padding:10px 14px;min-height:44px;font-weight:700}
+#cap .opts button.right{background:var(--leaf);color:#fff}
+#cap .opts button.wrong{background:#f2c8bf}
+#speak.on,#cAuto.on{background:var(--teal);color:#fff}
+#labels{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;will-change:transform}
+.lbl i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 6px rgba(201,149,43,.35);animation:pu 1.6s infinite}
+.lbl span{position:absolute;left:10px;bottom:12px;white-space:nowrap;background:#1d2a24;color:#fff8e6;font:800 14px Nunito;padding:6px 11px;border-radius:10px;border-bottom:3px solid var(--gold)}
+@keyframes pu{50%{box-shadow:0 0 0 12px rgba(201,149,43,0)}}
+@media (max-width:700px){#cap{bottom:calc(7vh + 8px);padding:16px}#cap h3{font-size:21px}#cap .t{font-size:15px}#cap .dia svg{max-height:110px}.lbl span{font-size:12px}}
+</style>
+<div id="tour" hidden>
+ <div class="lb t"></div><div class="lb b"></div>
+ <div id="chap"><div><small id="chK"></small><h2 id="chT"></h2><div class="ml" id="chM"></div></div></div>
+ <div id="cap" class="kasavu"><div class="k" id="cK"></div><h3 id="cT"></h3><div class="t" id="cX"></div><div class="dia" id="cD"></div><div class="opts" id="cO"></div>
+ <div class="ctl"><div class="dots" id="cDots"></div><button class="btn alt" id="cLang">English</button><button class="btn alt on" id="speak">ശബ്ദം</button><button class="btn alt" id="cAuto">ഓട്ടോ</button><button class="btn alt" id="cBack">Back</button><button class="btn" id="cNext">Next</button><button class="btn alt" id="cExit">Exit</button></div></div>
+</div>
+<div id="labels"></div>
+
+<script src="three.min.js"></script>
+<script>if(!window.THREE)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(!window.THREE){$('#go').textContent='Could not load the 3D engine. Check your connection and reopen.';throw new Error('no three')}
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+function hash(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function vnoise(x,z){const xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);const a=hash(xi,zi),b=hash(xi+1,zi),c=hash(xi,zi+1),d=hash(xi+1,zi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,z){return vnoise(x,z)*.5+vnoise(x*2.07+3.1,z*2.07+1.7)*.25+vnoise(x*4.3+7,z*4.3+2)*.125}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const Y=new THREE.Vector3(0,1,0);
+
+/* ---------- world shape ---------- */
+const HALF=350, DAMZ=-150, CREST=39, RED=36.5;
+const rx=z=>18*Math.sin(z*.011+.6)+10*Math.sin(z*.027);
+const roadZ=x=>40+6*Math.sin(x*.01);
+const PADDY={x0:70,x1:230,z0:95,z1:225};
+const KULAM={x:-150,z:140,h:9};
+const BRIDGEX=rx(roadZ(24));
+function groundBase(x,z){
+ const n=fbm(x*.02,z*.02);let h=1.6+(n-.45)*1.2;
+ const f=sstep(-105,-160,z);
+ if(f>0){const hill=44+fbm(x*.012+5,z*.012+9)*30;const v=(1-sstep(50,95,Math.abs(x)))*sstep(-345,-290,z);h=h*(1-f)+(hill-v*(hill-14))*f}
+ const side=sstep(230,330,Math.abs(x))*(1-sstep(170,250,z));if(side>0)h+=side*(14+n*30);
+ const ax=Math.abs(x),ab=(1-sstep(8,22,Math.abs(z-DAMZ)))*sstep(84,93,ax)*(1-sstep(125,160,ax));if(ab>0)h=lerp(h,CREST+.4,ab);
+ const s=sstep(232,272,z+(vnoise(x*.025,7.3)-.5)*40);if(s>0)h=lerp(h,-3+n*1.5,s);
+ return h}
+function riverBase(z){return lerp(1.5-(z+100)*.002,groundBase(rx(z),z),sstep(-95,-128,z))}
+function ground(x,z){
+ let h=groundBase(x,z);
+ if(z>DAMZ+2){const d=Math.abs(x-rx(z));if(d<13)h-=(1-(d/13)**2)*4.2*sstep(DAMZ+2,DAMZ+12,z)}
+ const pm=Math.min(x-PADDY.x0,PADDY.x1-x,z-PADDY.z0,PADDY.z1-z);if(pm>-12)h=lerp(h,1.3,sstep(-12,0,pm));
+ const km=Math.max(Math.abs(x-KULAM.x),Math.abs(z-KULAM.z));if(km<KULAM.h+5)h=km<KULAM.h?-1.6+km*.06:lerp(h,1.7,1-sstep(KULAM.h,KULAM.h+5,km));
+ return h}
+
+/* ---------- state ---------- */
+const S={time:7.5,month:.5,playing:true,res:31,gates:0,auto:true,turbine:false,sluice:false,boost:0,boostSm:0,sea:.4,rain:0,cloud:.2,lush:.5,flash:0,simT:0,tour:null,env:{},mode:'walk'};
+const RAIN=[.05,.05,.1,.25,.4,.95,.9,.7,.45,.62,.55,.15];
+const CLOUD=[.2,.15,.25,.45,.6,1,1,.9,.75,.85,.75,.35];
+const LUSH=[.5,.3,.12,.18,.45,1,1,1,.95,.95,.9,.72];
+const TEMP=[27,28,30,31,30,27,26,26,27,27,27,27];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const interp=(a,m)=>{const i=Math.floor(m)%12,t=m-Math.floor(m);return lerp(a[i],a[(i+1)%12],t)};
+function seasonOf(m){const i=Math.floor(m)%12;if(i===11||i<2)return['Winter','മഞ്ഞുകാലം'];if(i<5)return['Summer','വേനൽ'];if(i<9)return['SW monsoon','ഇടവപ്പാതി'];return['NE monsoon','തുലാവർഷം']}
+const riverHW=()=>9+Math.max(0,S.boostSm-1.4)*7;
+function riverY(z){let y=riverBase(z)-1.3+S.boostSm;if(z>200)y=Math.max(y,S.sea);return y}
+function waterAt(x,z){let s=-999;
+ if(z<DAMZ-3&&Math.abs(x)<130)s=S.res;
+ if(z>=DAMZ-1&&Math.abs(x-rx(z))<riverHW()+1)s=Math.max(s,riverY(z));
+ if(z>190)s=Math.max(s,S.sea);
+ if(Math.abs(x-KULAM.x)<KULAM.h&&Math.abs(z-KULAM.z)<KULAM.h)s=Math.max(s,.4);
+ return s}
+
+/* save */
+let SAVE={stars:[],cards:[],q:[0,0,0]};
+try{const t=JSON.parse(localStorage.getItem('ngramam-v1'));if(t&&t.stars)SAVE=Object.assign(SAVE,t)}catch(e){}
+const persist=()=>{try{localStorage.setItem('ngramam-v1',JSON.stringify(SAVE))}catch(e){}};
+
+/* ---------- renderer ---------- */
+const canvas=$('#c');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){$('#go').textContent='3D is not available in this browser.';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x87c6e8,150,600);
+const camera=new THREE.PerspectiveCamera(55,1,.3,2000);
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+const hemi=new THREE.HemisphereLight(0xcfe8ff,0x4a5a2a,.6);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:1,far:600});sun.shadow.bias=-.0006;
+scene.add(sun,sun.target);
+const amb=new THREE.AmbientLight(0xffffff,.12);scene.add(amb);
+
+/* ---------- merged builder ---------- */
+function Builder(){this.parts=[];this.T=new THREE.Matrix4()}
+Builder.prototype.at=function(x,y,z,ry){this.T.compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(Y,ry||0),new THREE.Vector3(1,1,1));return this};
+Builder.prototype.add=function(geo,col,x,y,z,ry,sx,sy,sz){const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(Y,ry||0),new THREE.Vector3(sx||1,sy||1,sz||1));const g=geo.index?geo.toNonIndexed():geo.clone();g.applyMatrix4(m);g.applyMatrix4(this.T);this.parts.push([g,new THREE.Color(col)]);return this};
+Builder.prototype.box=function(w,h,d,col,x,y,z,ry){return this.add(BOXG,col,x,y+h/2,z,ry,w,h,d)};
+Builder.prototype.geo=function(){let n=0;for(const[g]of this.parts)n+=g.attributes.position.count;const P=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;for(const[g,c]of this.parts){const p=g.attributes.position.array;P.set(p,o*3);for(let i=0;i<p.length/3;i++){C[(o+i)*3]=c.r;C[(o+i)*3+1]=c.g;C[(o+i)*3+2]=c.b}o+=p.length/3}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('color',new THREE.BufferAttribute(C,3));G.computeVertexNormals();return G};
+Builder.prototype.mesh=function(mat){const m=new THREE.Mesh(this.geo(),mat||VMAT);m.castShadow=true;m.receiveShadow=true;return m};
+const BOXG=new THREE.BoxGeometry(1,1,1);
+const ROOF=new THREE.ConeGeometry(1,1,4,1);ROOF.rotateY(Math.PI/4);
+const GABLE=(()=>{const s=new THREE.Shape();s.moveTo(-1,0);s.lineTo(1,0);s.lineTo(0,1);const g=new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g})();
+const VMAT=new THREE.MeshLambertMaterial({vertexColors:true});
+const winMat=new THREE.MeshLambertMaterial({color:0x2a2a2a,emissive:0xffc766,emissiveIntensity:0});
+const lampMat=new THREE.MeshBasicMaterial({color:0x555555});
+
+/* ---------- terrain ---------- */
+const SEG=220;
+const tgeo=new THREE.PlaneGeometry(HALF*2,HALF*2,SEG,SEG);tgeo.rotateX(-Math.PI/2);
+const tp=tgeo.attributes.position, NV=tp.count;
+const dryC=new Float32Array(NV*3),lushC=new Float32Array(NV*3);
+{const c=new THREE.Color(),c2=new THREE.Color();
+ for(let i=0;i<NV;i++){const x=tp.getX(i),z=tp.getZ(i),h=ground(x,z);tp.setY(i,h);
+  const n=fbm(x*.05+11,z*.05);let d,l;
+  const nearRiver=z>DAMZ&&Math.abs(x-rx(z))<14;
+  const inPaddy=x>PADDY.x0-2&&x<PADDY.x1+2&&z>PADDY.z0-2&&z<PADDY.z1+2;
+  if(z>190&&h<1.6){d=0xd9c48f;l=0xcfbd86}
+  else if(nearRiver){d=0x8a6b45;l=0x5f7434}
+  else if(z<DAMZ-2&&Math.abs(x)<100&&h<38.6){d=0x8d7350;l=0x7c6a48}
+  else if(inPaddy){d=0x8f7449;l=0x6e5a3a}
+  else if(Math.max(Math.abs(x-KULAM.x),Math.abs(z-KULAM.z))<KULAM.h+1){d=0xa65a35;l=0xa65a35}
+  else if(h>12){d=n>.5?0x6b6a3b:0x5d6a33;l=n>.5?0x2f5a2a:0x3a6a2e}
+  else{d=n>.62?0xa65a35:(n>.45?0xa99a55:0xb4a462);l=n>.62?0x5f8a34:(n>.45?0x4f8f3a:0x5a9a3f)}
+  c.setHex(d);c2.setHex(l);const j=(hash(x,z)-.5)*.06;
+  dryC.set([c.r+j,c.g+j,c.b+j],i*3);lushC.set([c2.r+j,c2.g+j,c2.b+j],i*3)}
+}
+tgeo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(NV*3),3));
+tgeo.computeVertexNormals();
+const terrain=new THREE.Mesh(tgeo,new THREE.MeshLambertMaterial({vertexColors:true}));terrain.receiveShadow=true;scene.add(terrain);
+let lastLush=-1;
+function paintTerrain(l){const a=tgeo.attributes.color.array;for(let i=0;i<a.length;i++)a[i]=dryC[i]+(lushC[i]-dryC[i])*l;tgeo.attributes.color.needsUpdate=true;lastLush=l}
+const outer=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshLambertMaterial({color:0x2f4a2a}));outer.rotation.x=-Math.PI/2;outer.position.y=-6;scene.add(outer);
+
+/* ---------- water ---------- */
+const waterMat=new THREE.MeshLambertMaterial({color:0x217571,transparent:true,opacity:.86});
+const riverMat=waterMat.clone();
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(2400,700),waterMat);sea.rotation.x=-Math.PI/2;sea.position.set(0,.4,550);sea.receiveShadow=true;scene.add(sea);
+const resv=new THREE.Mesh(new THREE.PlaneGeometry(240,200),waterMat);resv.rotation.x=-Math.PI/2;resv.position.set(0,S.res,-252);scene.add(resv);
+const kulamW=new THREE.Mesh(new THREE.PlaneGeometry(KULAM.h*2,KULAM.h*2),waterMat);kulamW.rotation.x=-Math.PI/2;kulamW.position.set(KULAM.x,.4,KULAM.z);scene.add(kulamW);
+const RN=232, rgeo=new THREE.BufferGeometry();
+{const idx=[];for(let i=0;i<RN-1;i++){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}rgeo.setIndex(idx);rgeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(RN*6),3))}
+const river=new THREE.Mesh(rgeo,riverMat);scene.add(river);
+let rBuilt=-9;
+function buildRiver(){const p=rgeo.attributes.position.array,hw=riverHW();for(let i=0;i<RN;i++){const z=DAMZ+1+i*2,c=rx(z),y=riverY(z),w=hw+(z>230?(z-230)*.3:0);p.set([c-w,y,z,c+w,y,z],i*6)}rgeo.attributes.position.needsUpdate=true;rgeo.computeVertexNormals();rgeo.computeBoundingSphere();rBuilt=S.boostSm}
+buildRiver();
+
+/* ---------- roads ---------- */
+function polyline(pts,step){const out=[];for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/step));for(let k=0;k<n;k++)out.push([lerp(a[0],b[0],k/n),lerp(a[1],b[1],k/n)])}out.push(pts[pts.length-1]);return out}
+const ROADS=[];
+function ribbon(pts,hw,col,skip){const P=[];for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(skip&&skip(m[0],m[1]))continue;const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1,px=-dz/L*hw,pz=dx/L*hw;const v=(x,z)=>[x,ground(x,z)+.18,z];const A=v(a[0]+px,a[1]+pz),B=v(a[0]-px,a[1]-pz),C=v(b[0]+px,b[1]+pz),D=v(b[0]-px,b[1]-pz);P.push(...A,...C,...B,...B,...C,...D)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.receiveShadow=true;scene.add(m);ROADS.push(pts);return m}
+const mainRoad=[];for(let x=-335;x<=335;x+=4)mainRoad.push([x,roadZ(x)]);
+ribbon(mainRoad,4,0x55524c,(x)=>Math.abs(x-BRIDGEX)<17);
+const DAMPATH=[[-55,38],[-62,0],[-80,-50],[-100,-100],[-112,-132],[-100,-150]];
+const LANES=[DAMPATH,[[0,44],[-8,100],[-14,160],[-22,220],[-20,256]],[[-110,44],[-110,66]],[[-150,44],[-150,128]],[[-200,36],[-200,-12]],[[80,45],[80,90]],[[62,37],[48,-20],[38,-80],[30,-110]],[[-120,46],[-125,120],[-120,195]]];
+LANES.forEach(l=>ribbon(polyline(l,4),2.2,0xa8613b));
+
+/* ---------- houses & buildings ---------- */
+const B=new Builder(), W=new Builder();
+const colliders=[];
+const WALLS=[0xf3efe4,0xf1e2b8,0xe7c9a0,0xc8e0c4,0xb9d8e6,0xf0c8a8,0xe6e2f0,0xd98a5f];
+const ROOFS=[0xb5532f,0xa84a2a,0x9c4a2e,0x7b3f28];
+const LAT=0xa65a35;
+const HOUSES=[];
+function house(x,z,rot,o){o=o||{};const w=o.w||8+rnd()*4,d=o.d||7+rnd()*3,hw=3+rnd()*.6,rh=o.rh||3.2+rnd()*1.2,y=ground(x,z)-.2;
+ B.at(x,y,z,rot);W.at(x,y,z,rot);
+ B.box(w+1.6,.8,d+1.6,LAT,0,0,0);
+ B.box(w,hw,d,o.wall||WALLS[Math.floor(rnd()*WALLS.length)],0,.8,0);
+ B.add(ROOF,o.roof||ROOFS[Math.floor(rnd()*ROOFS.length)],0,.8+hw+rh/2,0,0,(w/2+1.4)/.7071,rh,(d/2+1.4)/.7071);
+ for(const px of[-w/2+.4,w/2-.4])B.box(.25,hw,.25,0xeee6d4,px,.8,d/2+1);
+ B.box(1.2,2.2,.1,0x6b3d1f,0,.8,d/2+.02);
+ for(const s of[-1,1]){W.box(1,1,.1,0,s*w/4-(s>0?0:.2)+(s>0?.4:-.2),.8+1.1,d/2+.03);W.box(1,1,.1,0,s*w/4,.8+1.1,-d/2-.03);W.box(.1,1,1,0,s*(w/2+.03),.8+1.1,0)}
+ const r=Math.abs(Math.sin(rot))>.5;colliders.push({x,z,hw:(r?d:w)/2+1.1,hd:(r?w:d)/2+1.1});HOUSES.push([x,z]);
+}
+let hi=0;
+for(const x of[-295,-255,-215,-170,-130,-85,60,100,140,185,230,278])house(x,roadZ(x)-15,0);
+for(const x of[-280,-238,-190,-60,58,95,132,170,212,256,300])house(x,roadZ(x)+15,Math.PI);
+[[-240,190,.6],[-30,185,1.3],[-205,110,2.2],[-260,120,.2],[120,40-55,0],[-280,-40,.4],[260,-20,1],[200,-60,-.3],[-60,-60,.8],[-240,240,.1]].forEach(([x,z,r])=>{if(ground(x,z)>.8)house(x,z,r)});
+/* tea shop */
+const TEA={x:-40,z:roadZ(-40)-15};
+{const y=ground(TEA.x,TEA.z)-.2;B.at(TEA.x,y,TEA.z,0);W.at(TEA.x,y,TEA.z,0);
+ B.box(12,.8,10,LAT,0,0,0);B.box(10,3.2,7,0xf1e2b8,0,.8,-1);B.add(ROOF,0xb5532f,0,.8+3.2+1.8,0,0,7.6/.7071,3.6,6.4/.7071);
+ B.box(10,.9,1.2,0x8a5a2b,0,.8,3);B.box(6,.5,1,0x6b3d1f,0,.8,7.2);
+ for(let i=0;i<4;i++)B.add(new THREE.CylinderGeometry(.3,.3,.7,8),0xe8d9a8,-3+i*1.6,.8+.9+.35,3);
+ for(const px of[-4.6,4.6])B.box(.3,3.2,.3,0x6b3d1f,px,.8,3.6);
+ colliders.push({x:TEA.x,z:TEA.z-1,hw:6.2,hd:4.6})}
+/* school */
+const SCH={x:-110,z:80};
+{const y=ground(SCH.x,SCH.z)-.2;B.at(SCH.x,y,SCH.z,Math.PI);W.at(SCH.x,y,SCH.z,Math.PI);
+ B.box(36,.8,11,LAT,0,0,0);B.box(34,3.6,8,0xe9c46a,0,.8,0);B.add(GABLE,0xa84a2a,0,4.4,0,Math.PI/2,5.6,3,36);
+ for(let i=0;i<6;i++){W.box(1.6,1.2,.1,0,-14+i*5.6,2,4.03);B.box(.3,3.6,.3,0xeee6d4,-16+i*6.4,.8,5)}
+ B.box(1.4,2.4,.12,0x2f6db0,0,.8,4.03);B.box(.18,9,.18,0xdddddd,0,.8,9);
+ colliders.push({x:SCH.x,z:SCH.z,hw:18.5,hd:6})}
+const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.5),new THREE.MeshLambertMaterial({color:0xff9933,side:THREE.DoubleSide}));flag.position.set(SCH.x+1.2,ground(SCH.x,SCH.z-9)+8.4,SCH.z-9);scene.add(flag);
+/* nalukettu */
+const NAL={x:-200,z:-30};
+{const y=ground(NAL.x,NAL.z)-.2;B.at(NAL.x,y,NAL.z,0);
+ B.box(28,.9,28,LAT,0,0,0);
+ const wing=(cx,cz,w,d)=>{B.box(w,3.4,d,0xf3efe4,cx,.9,cz);B.add(ROOF,0x7b3f28,cx,.9+3.4+2,cz,0,(w/2+1.3)/.7071,4,(d/2+1.3)/.7071)};
+ wing(0,-9,26,8);wing(0,9,26,8);wing(-9,0,8,10);wing(9,0,8,10);
+ B.box(2,1,2,0xd9c48f,0,.9,0);B.add(new THREE.ConeGeometry(.6,1,6),0x3f7f2c,0,2.4,0);
+ B.box(4,3,3,0xf1e2b8,0,.9,15.5);B.add(ROOF,0x7b3f28,0,.9+3+1.3,15.5,0,3.4/.7071,2.6,2.6/.7071);
+ colliders.push({x:NAL.x,z:NAL.z-9,hw:13.5,hd:5},{x:NAL.x,z:NAL.z+9,hw:13.5,hd:5},{x:NAL.x-9,z:NAL.z,hw:5,hd:6},{x:NAL.x+9,z:NAL.z,hw:5,hd:6})}
+/* well */
+const WELL={x:-70,z:74};
+{const y=ground(WELL.x,WELL.z);B.at(WELL.x,y,WELL.z,0);
+ B.add(new THREE.CylinderGeometry(1.6,1.7,1.1,14),LAT,0,.55,0);B.add(new THREE.CylinderGeometry(1.25,1.25,.05,14),0x16302c,0,1.12,0);
+ B.box(.2,2.6,.2,0x6b3d1f,-1.4,1,0);B.box(.2,2.6,.2,0x6b3d1f,1.4,1,0);B.box(3.2,.2,.2,0x6b3d1f,0,3.5,0);B.add(new THREE.CylinderGeometry(.3,.3,.25,10),0x444444,0,3.3,0,0,1,1,1);
+ colliders.push({x:WELL.x,z:WELL.z,hw:1.9,hd:1.9})}
+/* kulam steps */
+{B.at(KULAM.x,0,KULAM.z,0);for(let k=0;k<5;k++){const s=KULAM.h+.8-k*1.1,yy=1.4-k*.6;for(const[a,b,w,d]of[[0,-s,2*s,1.1],[0,s,2*s,1.1],[-s,0,1.1,2*s],[s,0,1.1,2*s]])B.box(w,.6,d,k%2?0xb86a42:LAT,a,yy-.6,b)}}
+/* power house */
+const PH={x:30,z:-120};
+{const y=ground(PH.x,PH.z)-.3;B.at(PH.x,y,PH.z,0);W.at(PH.x,y,PH.z,0);
+ B.box(16,.8,12,0x9d9a90,0,0,0);B.box(14,6,10,0xd8d2c0,0,.8,0);B.add(GABLE,0x5a6a6e,0,6.8,0,Math.PI/2,6,2.4,15);
+ B.box(3,3.4,.2,0x3a5a7a,0,.8,5.05);for(const s of[-1,1])W.box(2.2,1.4,.1,0,s*4.5,3.6,5.05);
+ B.box(1,1.4,.6,0x3b4a52,3,.8,6.3);colliders.push({x:PH.x,z:PH.z,hw:8,hd:6.2})}
+/* penstock */
+{const a=new THREE.Vector3(40,33,-168),b=new THREE.Vector3(PH.x+6,ground(PH.x,PH.z)+2.5,PH.z-4);const L=a.distanceTo(b);const g=new THREE.CylinderGeometry(1.1,1.1,L,12);const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x6a7a7e}));m.position.copy(a).lerp(b,.5);m.quaternion.setFromUnitVectors(Y,b.clone().sub(a).normalize());m.castShadow=true;scene.add(m)}
+/* dam */
+const dam=(()=>{const s=new THREE.Shape();s.moveTo(154,-8);s.lineTo(154,CREST);s.lineTo(147,CREST);s.lineTo(121.7,-8);const g=new THREE.ExtrudeGeometry(s,{depth:192,bevelEnabled:false});g.rotateY(Math.PI/2);g.translate(-96,0,0);const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xbab4a6}));m.castShadow=m.receiveShadow=true;scene.add(m);return m})();
+{B.at(0,0,0,0);
+ B.box(192,1.2,.4,0x8a857a,0,CREST,-153.8);B.box(192,1.2,.4,0x8a857a,0,CREST,-147.2);
+ for(const x of[-30,-18,-6,6,18,30])B.box(2,5,3,0xa9a396,x,CREST-1,-152.6);
+ B.box(1.2,26,1.2,0xeeeeee,-30,15,-155);
+ for(let k=0;k<7;k++)B.box(1.5,.4,1.5,0x22343a,-30,16+k*3.5,-155);
+ B.box(4,3,4,0xd8d2c0,-86,CREST,-150);B.add(ROOF,0x5a6a6e,-86,CREST+3+1,-150,0,2.6/.7071,2,2.6/.7071)}
+const redMark=new THREE.Mesh(new THREE.BoxGeometry(1.6,.4,1.6),new THREE.MeshBasicMaterial({color:0xd43c2f}));redMark.position.set(-30,RED,-155);scene.add(redMark);
+const GX=[-24,-12,0,12,24];
+const gateMeshes=GX.map(x=>{const m=new THREE.Mesh(new THREE.BoxGeometry(9,5,1),new THREE.MeshLambertMaterial({color:0x3a5560}));m.position.set(x,CREST-2,-155.2);m.castShadow=true;scene.add(m);return m});
+const spillTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d');x.fillStyle='rgba(220,240,245,.55)';x.fillRect(0,0,64,256);for(let i=0;i<70;i++){x.fillStyle=`rgba(255,255,255,${.3+Math.random()*.6})`;x.fillRect(Math.random()*64,Math.random()*256,2+Math.random()*3,20+Math.random()*50)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+const spillMat=new THREE.MeshBasicMaterial({map:spillTex,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
+const faceZ=y=>-147+(CREST-y)/47*25.3+1.1;
+const spills=GX.map(x=>{const g=new THREE.BufferGeometry();const yb=ground(x,-131)+.4,yt=CREST-2.5;g.setAttribute('position',new THREE.Float32BufferAttribute([x-4.5,yt+.6,faceZ(yt),x+4.5,yt+.6,faceZ(yt),x-4.5,yb+.6,faceZ(yb),x+4.5,yb+.6,faceZ(yb)],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,0,3,1,3],2));g.setIndex([0,2,1,1,2,3]);const m=new THREE.Mesh(g,spillMat.clone());m.material.map=spillTex;scene.add(m);return m});
+const foam=new THREE.Mesh(new THREE.CircleGeometry(22,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));foam.rotation.x=-Math.PI/2;foam.position.set(0,ground(0,-131)+.6,-128);scene.add(foam);
+/* bridge */
+{const y=3.3,z=roadZ(BRIDGEX);B.at(BRIDGEX,0,z,0);B.box(36,.7,8,0x9d9a90,0,y-.7,0);for(const s of[-1,1])B.box(36,1,.4,0xe0dccf,0,y,s*3.8);for(const px of[-8,8])B.box(2,y,6,0x8a857a,px,-2,0)}
+/* fishing net & houseboat & canoe */
+function shoreZ(x){for(let z=200;z<345;z++)if(ground(x,z)<S.sea-.3)return z;return 260}
+const NET={x:60,z:shoreZ(60)};
+const netG=new THREE.Group();netG.position.set(NET.x,1.4,NET.z+1);scene.add(netG);
+{const wood=new THREE.MeshLambertMaterial({color:0x5a3d22});const arm=new THREE.Group();netG.add(arm);
+ const pole=(len,ang)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.2,.25,len,6),wood);m.geometry.translate(0,len/2,0);m.rotation.x=ang;m.castShadow=true;arm.add(m);return m};
+ pole(16,1.05);pole(16,.85).position.x=1.2;pole(7,-1.15);
+ const net=new THREE.Mesh(new THREE.PlaneGeometry(10,10,8,8),new THREE.MeshBasicMaterial({color:0x2a2a22,wireframe:true}));net.rotation.x=-Math.PI/2;net.position.set(.6,7.5*Math.cos(1.0),13.5);arm.add(net);
+ const st=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,0),new THREE.MeshLambertMaterial({color:0x777065}));st.position.set(0,1.2,-5.6);arm.add(st);
+ netG.userData.arm=arm;
+ const base=new THREE.Mesh(new THREE.BoxGeometry(6,1.2,5),new THREE.MeshLambertMaterial({color:LAT}));base.position.set(0,-.6,-3);netG.add(base)}
+const boat=new THREE.Group();scene.add(boat);
+{const hull=new THREE.Mesh(new THREE.SphereGeometry(1,16,8,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshLambertMaterial({color:0x5a3a22}));hull.scale.set(3.2,1.6,13);boat.add(hull);
+ const rg=new THREE.CylinderGeometry(3,3,14,14,1,true,0,Math.PI);rg.rotateZ(Math.PI/2);rg.rotateY(Math.PI/2);const roof=new THREE.Mesh(rg,new THREE.MeshLambertMaterial({color:0xc69a5a,side:THREE.DoubleSide}));roof.position.y=1.2;boat.add(roof);roof.castShadow=true}
+const canoe=new THREE.Group();scene.add(canoe);
+{const h=new THREE.Mesh(new THREE.SphereGeometry(1,14,6,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshLambertMaterial({color:0x7a4a26}));h.scale.set(.85,.55,3.2);canoe.add(h);const s=new THREE.Mesh(new THREE.BoxGeometry(1.2,.08,.4),new THREE.MeshLambertMaterial({color:0x5a3a1c}));s.position.y=-.05;canoe.add(s)}
+const CANOE={x:rx(62)-6.5,z:62};canoe.position.set(CANOE.x,riverY(62),CANOE.z);
+/* lamps & power line */
+const LAMPS=[];for(let x=-320;x<=320;x+=45){if(Math.abs(x-BRIDGEX)<20)continue;const z=roadZ(x)-6,y=ground(x,z);B.at(x,y,z,0);B.box(.25,6,.25,0x4a4a48,0,0,0);B.box(.2,.2,1.6,0x4a4a48,0,5.9,.7);LAMPS.push([x,y+5.7,z+1.4])}
+const lampG=new THREE.SphereGeometry(.38,8,6);const lampI=new THREE.InstancedMesh(lampG,lampMat,LAMPS.length);LAMPS.forEach((p,i)=>lampI.setMatrixAt(i,new THREE.Matrix4().makeTranslation(...p)));scene.add(lampI);
+const PLINE=[[PH.x+2,PH.z+8],[38,-80],[44,-40],[48,0],[50,30],[10,31],[-40,31],[-100,31],[-160,30],[-220,32],[-300,31]];
+const POLES=polyline(PLINE,36);
+const wirePts=[];POLES.forEach(([x,z])=>{const y=ground(x,z);B.at(x,y,z,0);B.box(.35,8,.35,0x8a857a,0,0,0);B.box(2.2,.2,.2,0x8a857a,0,7.6,0);wirePts.push(new THREE.Vector3(x,y+7.6,z))});
+const wire=new THREE.Line(new THREE.BufferGeometry().setFromPoints(wirePts),new THREE.LineBasicMaterial({color:0x222222}));scene.add(wire);
+const wireCurve=new THREE.CatmullRomCurve3(wirePts);
+const dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.45,8,6),new THREE.MeshBasicMaterial({color:0xffe27a}),40);dots.visible=false;scene.add(dots);
+/* sluice + canal */
+const SLU={x:rx(95)+10.5,z:95};
+const canal=new THREE.Mesh(new THREE.PlaneGeometry(PADDY.x0-SLU.x+2,2.6),waterMat);canal.rotation.x=-Math.PI/2;canal.position.set((SLU.x+PADDY.x0)/2,1.75,SLU.z);canal.visible=false;scene.add(canal);
+ribbon([[SLU.x-3,SLU.z],[PADDY.x0+1,SLU.z]],1.8,0x6b5236);
+const sluGate=new THREE.Mesh(new THREE.BoxGeometry(.5,2.4,3.2),new THREE.MeshLambertMaterial({color:0x4a5a62}));sluGate.position.set(SLU.x,ground(SLU.x,SLU.z)+1.2,SLU.z);scene.add(sluGate);
+{const y=ground(SLU.x,SLU.z);B.at(SLU.x,y,SLU.z,0);B.box(1,4.2,.5,LAT,0,0,-1.9);B.box(1,4.2,.5,LAT,0,0,1.9);B.box(1,.4,4.3,0x6b3d1f,0,4.2,0)}
+
+/* ---------- paddy ---------- */
+const PCOLS=4,PROWS=3,pw=(PADDY.x1-PADDY.x0)/PCOLS,pd=(PADDY.z1-PADDY.z0)/PROWS;
+for(let i=0;i<=PCOLS;i++)B.at(0,0,0,0).box(1,.5,PADDY.z1-PADDY.z0+1,0x6f7a3a,PADDY.x0+i*pw,1.2,(PADDY.z0+PADDY.z1)/2);
+for(let j=0;j<=PROWS;j++)B.at(0,0,0,0).box(PADDY.x1-PADDY.x0+1,.5,1,0x6f7a3a,(PADDY.x0+PADDY.x1)/2,1.2,PADDY.z0+j*pd);
+const soil=new THREE.Mesh(new THREE.PlaneGeometry(PADDY.x1-PADDY.x0,PADDY.z1-PADDY.z0),new THREE.MeshLambertMaterial({color:0x8f7449}));soil.rotation.x=-Math.PI/2;soil.position.set((PADDY.x0+PADDY.x1)/2,1.38,(PADDY.z0+PADDY.z1)/2);soil.receiveShadow=true;scene.add(soil);
+const pwater=new THREE.Mesh(soil.geometry,new THREE.MeshLambertMaterial({color:0x6fb0b8,transparent:true,opacity:.55}));pwater.rotation.x=-Math.PI/2;pwater.position.copy(soil.position);pwater.position.y=1.55;scene.add(pwater);
+const clumpG=(()=>{const b=new Builder();const c=new THREE.ConeGeometry(.09,1,4);for(const[a,t]of[[0,0],[2.1,.25],[4.2,.25]])b.add(c,0xffffff,Math.sin(a)*t*.3,.5,Math.cos(a)*t*.3,0,1,1,1);return b.geo()})();
+const PN=PCOLS*PROWS*130;const rice=new THREE.InstancedMesh(clumpG,new THREE.MeshLambertMaterial({vertexColors:true,color:0x3f9a35}),PN);scene.add(rice);
+const ricePos=[];for(let i=0;i<PN;i++){ricePos.push([PADDY.x0+2+rnd()*(PADDY.x1-PADDY.x0-4),PADDY.z0+2+rnd()*(PADDY.z1-PADDY.z0-4),rnd()*6])}
+const STAGES={dry:{soil:0xb79664,s:0,w:0},plough:{soil:0x6b5236,s:0,w:1},seed:{soil:0x6b5236,s:.25,c:0x9bd46a,w:1},young:{soil:0x6b5236,s:.55,c:0x6cc24a,w:1},green:{soil:0x5f4a30,s:1,c:0x3f9a35,w:0},golden:{soil:0x9b7b4b,s:1.05,c:0xd9b54a,w:0},stubble:{soil:0xa58856,s:.18,c:0xbfa060,w:0}};
+const PBYM=['golden','stubble','dry','dry','plough','seed','young','golden','stubble','young','green','green'];
+let pKey='';
+function paddyStage(){let st=PBYM[Math.floor(S.month)%12];if(S.sluice&&(st==='dry'||st==='stubble'))st='plough';return st}
+function updatePaddy(){const st=paddyStage(),wet=STAGES[st].w||S.rain>.6;const key=st+wet;if(key===pKey)return;pKey=key;const g=STAGES[st];soil.material.color.setHex(g.soil);pwater.visible=!!wet;rice.visible=g.s>0;if(g.c)rice.material.color.setHex(g.c);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new THREE.Vector3();ricePos.forEach((p,i)=>{q.setFromAxisAngle(Y,p[2]);const s=g.s*(.85+(i%7)*.04);m.compose(v.set(p[0],1.38,p[1]),q,new THREE.Vector3(s*1.2,s*1.3,s*1.2));rice.setMatrixAt(i,m)});rice.instanceMatrix.needsUpdate=true}
+
+/* ---------- trees ---------- */
+function palmGeos(H,lean){const t=new THREE.CylinderGeometry(.2,.34,H,6,8,true);t.translate(0,H/2,0);const p=t.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setX(i,p.getX(i)+lean*(y/H)**2)}t.computeVertexNormals();
+ const P=[],C=[],top=[lean,H,0],g1=new THREE.Color(0x3a7a2a),g2=new THREE.Color(0x76a83a),c=new THREE.Color();
+ const tri=(a,b,d,col)=>{P.push(...a,...b,...d);for(let k=0;k<3;k++)C.push(col.r,col.g,col.b)};
+ const N=11;for(let i=0;i<N;i++){const a=i/N*Math.PI*2+Math.sin(i*7.3)*.25,dx=Math.cos(a),dz=Math.sin(a),px=-dz,pz=dx,L=4.4+Math.sin(i*3.1)*.7,dr=1.8+(i%3)*.6;let pr=null;
+  for(let s=0;s<=6;s++){const q=s/6,r=q*L,y=1.1*q-dr*q*q,w=.8*Math.sin(Math.PI*Math.min(1,q*1.1))+.04,cx=top[0]+dx*r,cy=top[1]+y,cz=top[2]+dz*r;const cur={L:[cx+px*w,cy-.12*w,cz+pz*w],R:[cx-px*w,cy-.12*w,cz-pz*w],C:[cx,cy+.1,cz]};c.copy(g1).lerp(g2,(i%4)/4*.8+q*.2);
+   if(pr){tri(pr.L,pr.C,cur.C,c);tri(pr.L,cur.C,cur.L,c);tri(pr.C,pr.R,cur.R,c);tri(pr.C,cur.R,cur.C,c)}pr=cur}}
+ const nut=new THREE.IcosahedronGeometry(.3,0);const ng=nut.index?nut.toNonIndexed():nut;const brown=new THREE.Color(0x7a5a22),greenN=new THREE.Color(0x8a9a3a);
+ for(let k=0;k<5;k++){const a=k*1.3,ox=top[0]+Math.cos(a)*.42,oy=top[1]-.35,oz=top[2]+Math.sin(a)*.42,pp=ng.attributes.position;for(let v=0;v<pp.count;v++){P.push(pp.getX(v)+ox,pp.getY(v)+oy,pp.getZ(v)+oz);const cc=k%2?brown:greenN;C.push(cc.r,cc.g,cc.b)}}
+ const cr=new THREE.BufferGeometry();cr.setAttribute('position',new THREE.Float32BufferAttribute(P,3));cr.setAttribute('color',new THREE.Float32BufferAttribute(C,3));cr.computeVertexNormals();return[t,cr]}
+const nearRoad=(x,z,r)=>ROADS.some(pts=>{for(let i=0;i<pts.length;i+=2)if(Math.abs(pts[i][0]-x)<r&&Math.abs(pts[i][1]-z)<r)return true;return false});
+const blocked=(x,z,pad)=>colliders.some(c=>Math.abs(x-c.x)<c.hw+pad&&Math.abs(z-c.z)<c.hd+pad);
+const palmSpots=[];
+function tryPalm(x,z){if(Math.abs(x)>335||z<-100||z>300)return;const h=ground(x,z);if(h<1||h>12)return;if(z>DAMZ&&Math.abs(x-rx(z))<15)return;if(x>PADDY.x0-3&&x<PADDY.x1+3&&z>PADDY.z0-3&&z<PADDY.z1+3)return;if(Math.max(Math.abs(x-KULAM.x),Math.abs(z-KULAM.z))<KULAM.h+4)return;if(Math.abs(x-NET.x)<14&&Math.abs(z-NET.z)<18)return;if(blocked(x,z,2.5)||nearRoad(x,z,5))return;palmSpots.push([x,z,h])}
+for(let i=0;i<1300&&palmSpots.length<330;i++)tryPalm(-330+rnd()*660,-95+rnd()*380);
+for(let i=0;i<500&&palmSpots.length<470;i++)tryPalm(-180+rnd()*130,160+rnd()*90);
+for(let i=0;i<400&&palmSpots.length<560;i++){const z=-60+rnd()*300;tryPalm(rx(z)+(rnd()<.5?-1:1)*(16+rnd()*14),z)}
+const palmMat=new THREE.MeshLambertMaterial({color:0x8b7355}),crownMat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+[[9,1.4],[11.5,2.6]].forEach(([H,l],vi)=>{const[t,c]=palmGeos(H,l);const list=palmSpots.filter((_,i)=>i%2===vi);const T=new THREE.InstancedMesh(t,palmMat,list.length),Cr=new THREE.InstancedMesh(c,crownMat,list.length);const m=new THREE.Matrix4(),q=new THREE.Quaternion();list.forEach(([x,z,h],i)=>{q.setFromAxisAngle(Y,hash(x,z)*6.28);const s=.8+hash(z,x)*.45;m.compose(new THREE.Vector3(x,h-.2,z),q,new THREE.Vector3(s,s,s));T.setMatrixAt(i,m);Cr.setMatrixAt(i,m)});T.castShadow=Cr.castShadow=true;scene.add(T,Cr)});
+palmSpots.forEach(([x,z])=>colliders.push({x,z,hw:.45,hd:.45}));
+/* hill forest */
+{const b=new Builder();b.add(new THREE.CylinderGeometry(.3,.4,3,5),0x5a3d22,0,1.5,0);b.add(new THREE.ConeGeometry(2.6,6,7),0x2f5a2a,0,5.5,0);b.add(new THREE.ConeGeometry(2,4.5,7),0x3a6a2e,0,8,0);const g=b.geo();
+ const spots=[];for(let i=0;i<4000&&spots.length<900;i++){const x=-345+rnd()*690,z=-345+rnd()*560;const h=ground(x,z);if(h<9)continue;if(z<DAMZ+6&&Math.abs(x)<100&&h<40)continue;if(Math.abs(z-DAMZ)<20&&Math.abs(x)<130)continue;if(nearRoad(x,z,6))continue;spots.push([x,z,h])}
+ const I=new THREE.InstancedMesh(g,VMAT,spots.length);const m=new THREE.Matrix4(),q=new THREE.Quaternion();spots.forEach(([x,z,h],i)=>{const s=.8+hash(x,z)*.9;q.setFromAxisAngle(Y,hash(z,x)*6);m.compose(new THREE.Vector3(x,h-.3,z),q,new THREE.Vector3(s,s*(.9+hash(x+1,z)*.5),s));I.setMatrixAt(i,m)});I.castShadow=true;scene.add(I)}
+/* bushes & bananas */
+{const g=new THREE.IcosahedronGeometry(1.2,0);const spots=[];for(let i=0;i<1500&&spots.length<300;i++){const x=-320+rnd()*640,z=-90+rnd()*300,h=ground(x,z);if(h<1||h>10||(z>DAMZ&&Math.abs(x-rx(z))<14)||(x>PADDY.x0-2&&x<PADDY.x1+2&&z>PADDY.z0-2&&z<PADDY.z1+2)||blocked(x,z,1)||nearRoad(x,z,4))continue;spots.push([x,z,h])}
+ const I=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({color:0x4a8a36}),spots.length);const m=new THREE.Matrix4();spots.forEach(([x,z,h],i)=>{const s=.6+hash(x,z);m.compose(new THREE.Vector3(x,h+.3,z),new THREE.Quaternion(),new THREE.Vector3(s,s*.8,s));I.setMatrixAt(i,m)});I.castShadow=true;scene.add(I)}
+
+scene.add(B.mesh());const winMesh=W.mesh(winMat);winMesh.castShadow=false;scene.add(winMesh);
+
+/* ---------- sky bits ---------- */
+const starsG=new THREE.BufferGeometry();{const p=[];for(let i=0;i<900;i++){const u=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-u*u);p.push(r*Math.cos(a)*900,Math.abs(u)*900+40,r*Math.sin(a)*900)}starsG.setAttribute('position',new THREE.Float32BufferAttribute(p,3))}
+const stars=new THREE.Points(starsG,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,fog:false}));scene.add(stars);
+const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(30,16,12),new THREE.MeshBasicMaterial({color:0xfff2c0,fog:false}));scene.add(sunDisc);
+const moonDisc=new THREE.Mesh(new THREE.SphereGeometry(20,16,12),new THREE.MeshBasicMaterial({color:0xe6eeff,fog:false}));scene.add(moonDisc);
+const puffG=(()=>{const b=new Builder();[[0,0,0,9],[8,-1,3,7],[-8,-1,-2,7],[3,3,-3,7],[-4,2,4,6],[13,-2,-3,5]].forEach(([x,y,z,r])=>b.add(new THREE.IcosahedronGeometry(r,1),0xffffff,x,y,z,0,1.3,.8,1));return b.geo()})();
+const CN=34;const clouds=new THREE.InstancedMesh(puffG,new THREE.MeshLambertMaterial({vertexColors:true,color:0xffffff,transparent:true,opacity:.92}),CN);scene.add(clouds);
+const cloudP=[];for(let i=0;i<CN;i++)cloudP.push([-420+rnd()*840,105+rnd()*45,-420+rnd()*840,1+rnd()*1.4]);
+const RD=3200,rainG=new THREE.BufferGeometry(),rainA=new Float32Array(RD*6);for(let i=0;i<RD;i++){const x=(rnd()-.5)*140,y=rnd()*70,z=(rnd()-.5)*140;rainA.set([x,y,z,x+.15,y-1.3,z],i*6)}rainG.setAttribute('position',new THREE.BufferAttribute(rainA,3));
+const rain=new THREE.LineSegments(rainG,new THREE.LineBasicMaterial({color:0xcfe3f0,transparent:true,opacity:.5}));rain.frustumCulled=false;scene.add(rain);
+const vapG=new THREE.BufferGeometry(),vapA=new Float32Array(300*3);for(let i=0;i<300;i++)vapA.set([-120+rnd()*240,rnd()*60,250+rnd()*80],i*3);vapG.setAttribute('position',new THREE.BufferAttribute(vapA,3));
+const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const vapour=new THREE.Points(vapG,new THREE.PointsMaterial({color:0xffffff,size:3,map:dotTex,transparent:true,opacity:.75,depthWrite:false}));vapour.visible=false;scene.add(vapour);
+
+/* ---------- signs (after fonts) ---------- */
+function sign(text,sub,x,y,z,ry,w,bg,fg,rxx){const c=document.createElement('canvas');c.width=512;c.height=160;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,512,160);g.fillStyle='#c9952b';g.fillRect(0,0,512,10);g.fillRect(0,150,512,10);g.fillStyle=fg;g.textAlign='center';g.font='800 56px "Baloo Chettan 2",sans-serif';g.fillText(text,256,82);g.font='700 34px "Baloo Chettan 2",Nunito,sans-serif';g.fillText(sub,256,132);const t=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.3125),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry;m.rotation.x=rxx||0;scene.add(m)}
+function makeSigns(){
+ sign('ചായക്കട','Kunjamma’s tea shop',TEA.x,ground(TEA.x,TEA.z)+5.2,TEA.z+3.7,0,7,'#2f6b3a','#fff8e6');
+ sign('Govt. L.P. School','സർക്കാർ സ്കൂൾ',SCH.x,ground(SCH.x,SCH.z)+6.2,SCH.z-4.3,Math.PI,9,'#1f4f8a','#fff8e6');
+ sign('Power House','വൈദ്യുതി നിലയം',PH.x,ground(PH.x,PH.z)+5.6,PH.z+5.3,0,8,'#1d2a24','#ffe27a');
+ sign('Village Dam','അണക്കെട്ട്',-50,CREST-6.5,-143.2,0,12,'#1f6f73','#fff8e6',-.49);
+ sign('Nalukettu','നാലുകെട്ട്',NAL.x,ground(NAL.x,NAL.z+17)+4.6,NAL.z+17.2,0,5,'#7b3f28','#fff8e6');
+}
+(document.fonts&&document.fonts.load?Promise.race([document.fonts.load('800 20px "Baloo Chettan 2"'),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(makeSigns,makeSigns);
+
+/* ---------- people ---------- */
+function human(o){const g=new THREE.Group();const L=c=>new THREE.MeshLambertMaterial({color:c});const skin=L(o.skin||0x8d5a3b);
+ const mk=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;g.add(m);return m};
+ const lg=new THREE.BoxGeometry(.16,.78,.16);lg.translate(0,-.39,0);const ag=new THREE.BoxGeometry(.13,.62,.13);ag.translate(0,-.31,0);
+ const l=mk(lg,skin,-.11,.82,0),r=mk(lg,skin,.11,.82,0);
+ if(o.shorts){mk(new THREE.CylinderGeometry(.27,.29,.36,10),L(o.shorts),0,.78,0)}else{mk(new THREE.CylinderGeometry(.27,.34,.66,12),L(o.mundu||0xf6f1e4),0,.6,0);mk(new THREE.CylinderGeometry(.345,.345,.06,12),L(0xc9952b),0,.31,0)}
+ mk(new THREE.BoxGeometry(.5,.6,.3),L(o.shirt),0,1.24,0);
+ const al=mk(ag,L(o.shirt),-.33,1.52,0),ar=mk(ag,L(o.shirt),.33,1.52,0);
+ mk(new THREE.SphereGeometry(.22,14,10),skin,0,1.74,0);mk(new THREE.SphereGeometry(.235,14,10,0,Math.PI*2,0,Math.PI*.55),L(0x161210),0,1.77,-.01);
+ for(const s of[-1,1])mk(new THREE.SphereGeometry(.03,6,4),L(0x111111),s*.08,1.76,.2);
+ if(o.towel)mk(new THREE.BoxGeometry(.12,.06,.5),L(o.towel),.2,1.56,0);
+ if(o.hat){const h=mk(new THREE.ConeGeometry(.55,.25,14),L(0xc9a45a),0,2.02,0)}
+ if(o.bun)mk(new THREE.SphereGeometry(.12,8,6),L(0x161210),0,1.82,-.2);
+ return{g,l,r,al,ar}}
+const kid=human({shirt:0xe8743b,shorts:0x2f5d8a,skin:0x8a5636});scene.add(kid.g);kid.g.scale.setScalar(.92);
+const NPC={};
+function npc(id,o,x,z,ry,name){const h=human(o);h.g.position.set(x,ground(x,z),z);h.g.rotation.y=ry;scene.add(h.g);NPC[id]={h,x,z,name};colliders.push({x,z,hw:.5,hd:.5})}
+npc('appu',{shirt:0xf0ece0,mundu:0xf6f1e4,towel:0xd9483b,hat:1,skin:0x7a4a2e},76,86,Math.PI*.75,'Appu the farmer');
+npc('kunj',{shirt:0x2f8a6a,mundu:0xf6f1e4,bun:1,skin:0x8d5a3b},TEA.x+1.5,TEA.z+4.4,0,'Kunjamma');
+npc('meera',{shirt:0x1f4f8a,mundu:0x2a2a2a,bun:1,skin:0x9a6440},-78,-150,Math.PI/2,'Meera, dam engineer');
+NPC.meera.h.g.position.y=CREST;
+
+/* ---------- stars ---------- */
+const STARS=[
+ [0,CREST+2,-150,'Dams store monsoon rain. Idukki arch dam in Kerala is about 170 m tall!'],
+ [105,0,-150,'A reservoir is a lake made by a dam. It saves rain from the monsoon for the dry months.'],
+ [PH.x-9,0,PH.z+4,'Hydroelectric power is renewable: every monsoon refills the reservoir.'],
+ [150,0,120,'In Kuttanad, “the rice bowl of Kerala”, farmers grow rice below sea level!'],
+ [WELL.x+4,0,WELL.z+3,'Laterite, the red stone of Kerala houses, soaks up rain like a sponge and feeds wells.'],
+ [KULAM.x,0,KULAM.z-KULAM.h-2,'Village ponds catch rain and slowly refill the wells around them.'],
+ [-120,0,212,'Many people say Kerala’s name comes from “kera”, the coconut palm.'],
+ [NET.x-5,0,NET.z-4,'A Chinese fishing net (cheena vala) works like a see-saw, balanced by heavy stones.'],
+ [-90,0,NET.z+2,'Kerala’s backwaters are a chain of lakes, rivers and canals about 900 km long.'],
+ [150,0,-240,'The Western Ghats catch monsoon clouds, giving Kerala about 3000 mm of rain a year.'],
+ [SCH.x+20,0,SCH.z-8,'Kerala has the highest literacy rate of any Indian state.'],
+ [NAL.x,0,NAL.z,'A nalukettu is built around an open courtyard, the nadumuttam, that lets in rain and light.']];
+const starShape=(()=>{const s=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?.45:1,a=i/10*Math.PI*2-Math.PI/2;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}return new THREE.ExtrudeGeometry(s,{depth:.3,bevelEnabled:false})})();
+const starMat=new THREE.MeshBasicMaterial({color:0xffd24a});
+const starObjs=STARS.map((s,i)=>{const m=new THREE.Mesh(starShape,starMat);const y=s[1]||Math.max(ground(s[0],s[2]),S.sea)+1.8;m.position.set(s[0],y,s[2]);m.userData={i,y};m.visible=!SAVE.stars.includes(i);scene.add(m);return m});
+
+/* ---------- audio ---------- */
+let AC=null,rainGain,spillGain,soundOn=false;
+function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const mk=(f,q)=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=f;const g=AC.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start();return g};
+ rainGain=mk(2400);spillGain=mk(700);AC._buf=buf}catch(e){AC=null}}
+function thunder(){if(!AC||!soundOn)return;const s=AC.createBufferSource();s.buffer=AC._buf;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=160;const g=AC.createGain();const t=AC.currentTime+.6;g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+2.6);s.connect(f);f.connect(g);g.connect(AC.destination);s.start();s.stop(t+3)}
+function chirp(){if(!AC||!soundOn)return;const o=AC.createOscillator(),g=AC.createGain();const t=AC.currentTime,f=2200+Math.random()*1500;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.4,t+.08);o.frequency.exponentialRampToValueAtTime(f*.9,t+.16);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+.22)}
+function ding(){if(!AC||!soundOn)return;[660,880,1320].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.5)})}
+
+/* ---------- UI helpers ---------- */
+let toastT;function toast(h,ms){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||3800)}
+function say(who,txt,acts){$('#dWho').textContent=who;$('#dTxt').innerHTML=txt;const a=$('#dActs');a.innerHTML='';(acts||[{t:'Okay'}]).forEach((b,i)=>{const e=document.createElement('button');e.className='btn'+(i?' alt':'');e.textContent=b.t;e.onclick=()=>{$('#dialog').hidden=true;b.fn&&b.fn()};a.appendChild(e)});$('#dialog').hidden=false;a.firstChild.focus()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.close).hidden=true});
+const fmtTime=t=>{const h=Math.floor(t)%24,m=Math.floor((t%1)*60);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+
+/* ---------- wheels ---------- */
+function wheel(el,o){const R=52,C=67;const NS='http://www.w3.org/2000/svg';
+ const pt=(a,r)=>[C+Math.sin(a)*r,C-Math.cos(a)*r];
+ const arc=(a0,a1,r)=>{const[x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return`M${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`};
+ let s=`<svg viewBox="0 0 134 134" role="slider" tabindex="0" aria-label="${o.name}"><circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="16"/>`;
+ o.segs.forEach(([a,b,col])=>{const A=o.toA(a),Bv=o.toA(b<a?b+o.max:b);s+=`<path d="${arc(A,Bv,R)}" fill="none" stroke="${col}" stroke-width="14"/>`});
+ o.ticks.forEach(([v,t])=>{const[x,y]=pt(o.toA(v),R+10.5);s+=`<text x="${x}" y="${y+3}" font-size="8.5" font-weight="800" text-anchor="middle" fill="currentColor">${t}</text>`});
+ s+=`<circle id="${el.id}K" r="10" fill="#fff8e6" stroke="#1d2a24" stroke-width="3"/></svg><div class="ctr"><div class="big"></div><div class="sm"></div></div><div class="lab">${o.label}</div>`;
+ el.innerHTML=s;const svg=el.querySelector('svg'),k=el.querySelector('circle:last-of-type'),big=el.querySelector('.big'),sm=el.querySelector('.sm');
+ let drag=false;const setFrom=e=>{const r=svg.getBoundingClientRect();const a=Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)));o.set(o.fromA((a+Math.PI*2)%(Math.PI*2)))};
+ svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);setFrom(e);e.stopPropagation()});
+ svg.addEventListener('pointermove',e=>{if(drag)setFrom(e)});svg.addEventListener('pointerup',()=>drag=false);
+ svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){o.set((o.get()+o.step)%o.max);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){o.set((o.get()-o.step+o.max)%o.max);e.preventDefault()}});
+ return{draw(){const[x,y]=pt(o.toA(o.get()),R);k.setAttribute('cx',x);k.setAttribute('cy',y);const t=o.text();big.textContent=t[0];sm.textContent=t[1]},el}}
+const wT=wheel($('#wTime'),{name:'Time of day',max:24,step:.5,toA:v=>((v-12)/24)*Math.PI*2,fromA:a=>(a/(Math.PI*2)*24+12)%24,get:()=>S.time,set:v=>{S.time=v},
+ segs:[[20,5,'#24375e'],[5,7,'#f2a25c'],[7,17,'#7cc3e6'],[17,20,'#e9875a']],ticks:[[0,'12'],[6,'6'],[12,'Noon'],[18,'6']],label:'Time <button id="tPlay">Pause</button>',
+ text:()=>[fmtTime(S.time),S.time>5&&S.time<7?'Sunrise':S.time<17&&S.time>=7?'Day':S.time>=17&&S.time<19.5?'Sunset':'Night']});
+const wS=wheel($('#wSeason'),{name:'Season',max:12,step:.25,toA:v=>v/12*Math.PI*2,fromA:a=>a/(Math.PI*2)*12,get:()=>S.month,set:v=>{S.month=v},
+ segs:[[11,2,'#9fc5d8'],[2,5,'#e9b44c'],[5,9,'#3f7f8c'],[9,11,'#6a6fa8']],ticks:'JFMAMJJASOND'.split('').map((c,i)=>[i+.5,c]),label:'Season',
+ text:()=>{const se=seasonOf(S.month);return[MONTHS[Math.floor(S.month)%12].slice(0,3),se[0]+' · '+se[1]]}});
+$('#tPlay').onclick=e=>{S.playing=!S.playing;e.target.textContent=S.playing?'Pause':'Play';e.stopPropagation()};
+
+/* ---------- dam panel ---------- */
+$('#gates').innerHTML=GX.map((_,i)=>`<button data-g="${i}">${i+1}</button>`).join('');
+$('#gates').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.g;S.auto=false;S.gates=S.gates===i+1?i:i+1};
+$('#tAuto').onclick=()=>{S.auto=!S.auto};
+$('#tTurb').onclick=()=>toggleTurbine();
+$('#bDam').onclick=()=>{$('#dam').hidden=!$('#dam').hidden};
+function damUI(){if($('#dam').hidden)return;const p=(v)=>((v-14)/(CREST-14))*100;$('#gW').style.height=p(S.res)+'%';$('#gRed').style.bottom=p(RED)+'%';
+ $('#dLvl').textContent=S.res.toFixed(1)+' m';$('#dIn').textContent=(W_in*100).toFixed(0)+' units';$('#dOut').textContent=(W_out*100).toFixed(0)+' units';
+ $('#dRiv').textContent=S.boostSm>2.05?'Flooding!':S.boostSm>1.4?'High':'Normal';$('#dPow').textContent=power()?'On · lights village':S.turbine?'Too little water':'Off';
+ $('#tAuto').classList.toggle('on',S.auto);$('#tTurb').classList.toggle('on',S.turbine);
+ $('#gates').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('open',i<S.gates));
+ const w=$('#dWarn');let msg='All safe.',bad=false;if(S.res>=38.6){msg='Overflowing the top of the dam! Open more shutters.';bad=true}else if(S.res>RED){msg='Above the red line! Open more shutters.';bad=true}else if(S.boostSm>2.05){msg='The village is flooding. Close a shutter or two.';bad=true}else if(S.res<22){msg='Low water: not enough to run the turbine.';bad=true}else if(W_in>W_out+.02)msg='Rain is filling the reservoir.';
+ w.textContent=msg;w.classList.toggle('bad',bad);$('#qBox').hidden=SAVE.q[2]!==1;$('#qProg').style.width=Math.min(100,qTimer/60*100)+'%'}
+const power=()=>S.turbine&&S.res>22;
+function toggleTurbine(){S.turbine=!S.turbine;if(S.turbine&&S.res<=22)toast('The reservoir is too low to spin the turbine. Wait for rain!');if(S.turbine&&power()&&SAVE.q[1]===1)finishQ(1)}
+
+/* ---------- quests ---------- */
+const QUESTS=[{t:'Water for Appu’s field',ml:'അപ്പുവിന്റെ വയൽ',h:'Talk to Appu at the paddy fields, then open the canal sluice gate by the river.'},
+ {t:'Lights for the village',ml:'ഗ്രാമത്തിന് വെളിച്ചം',h:'Kunjamma at the tea shop needs power. Start the turbine at the power house below the dam.'},
+ {t:'Monsoon guardian',ml:'മഴക്കാല കാവൽ',h:'Meera on the dam crest needs help: keep the reservoir under the red line without flooding the village for 60 seconds.'}];
+let qTimer=0;
+function renderQ(){$('#qList').innerHTML=QUESTS.map((q,i)=>{const s=SAVE.q[i];return`<div class="q"><h4>${q.t}<span class="st ${s===2?'done':s===1?'on':''}">${s===2?'Done':s===1?'Active':'Not started'}</span></h4><div class="ml">${q.ml}</div><p>${q.h}</p></div>`}).join('');
+ $('#qCount').textContent=SAVE.q.filter(x=>x===2).length+'/3';$('#sCount').textContent=SAVE.stars.length+'/12';$('#cCount').textContent=SAVE.cards.length+'/9'}
+$('#bQuest').onclick=()=>{renderQ();$('#quests').hidden=!$('#quests').hidden};
+function finishQ(i){SAVE.q[i]=2;persist();renderQ();ding();
+ const msg=['Appu: “The water is flowing in! Now I can plough and plant the seedlings. Rivers and canals help farmers grow rice even in summer.”','Kunjamma: “The lights are back on! Falling water spun the turbine, the generator made electricity, and the wires brought it to us.”','Meera: “Brilliant! You let out just enough water: the dam stayed safe and the village stayed dry. That is exactly what dam engineers do every monsoon.”'][i];
+ say('Quest complete!',msg+'<br><br><b>'+QUESTS[i].t+'</b> is done.')}
+
+/* ---------- interactables ---------- */
+const ACTS=[
+ {id:'appu',p:()=>NPC.appu,r:4,label:'Talk to Appu',fn(){const q=SAVE.q[0];if(q===0)say('Appu the farmer','“Namaskaram! In summer my field dries out and I can’t plant rice. Can you open the canal sluice by the river so river water flows into my field?”',[{t:'I’ll help',fn(){SAVE.q[0]=1;S.month=2.5;S.sluice=false;persist();renderQ();toast('It is now <b>March</b>, the dry summer. Find the sluice gate by the river.')}},{t:'Later'}]);else if(q===1)say('Appu the farmer','“The sluice gate is by the river bank, west of my field. Press Use next to it.”');else say('Appu the farmer','“Thanks to you my field has water. Turn the season wheel to watch the rice grow: green in the monsoon, golden at harvest.”')}},
+ {id:'slu',p:()=>SLU,r:4,label:()=>S.sluice?'Close the sluice gate':'Open the sluice gate',fn(){S.sluice=!S.sluice;toast(S.sluice?'Water flows from the river along the canal into the fields.':'Sluice closed.');if(S.sluice&&SAVE.q[0]===1)finishQ(0)}},
+ {id:'kunj',p:()=>NPC.kunj,r:4,label:'Talk to Kunjamma',fn(){const q=SAVE.q[1];if(q===0)say('Kunjamma','“Chaya kudikkan varu! But oh, at night the whole village is dark. The power house turbine is switched off. Can you go below the dam and start it?”',[{t:'I’ll fix it',fn(){SAVE.q[1]=1;S.turbine=false;S.time=19.5;persist();renderQ();toast('It is evening and the lights are out. Follow the power line to the <b>power house</b>.')}},{t:'Later'}]);else if(q===1)say('Kunjamma','“The power house is just below the dam. Follow the wires on the poles!”');else say('Kunjamma','“Our lights come from water falling through the dam’s pipe. If the reservoir gets too low in summer, the power goes off!”')}},
+ {id:'ph',p:()=>({x:PH.x+3,z:PH.z+7}),r:4,label:()=>S.turbine?'Switch the turbine off':'Start the turbine',fn(){toggleTurbine();if(S.turbine&&power())toast('The turbine is spinning! Electricity flows along the wires.')}},
+ {id:'meera',p:()=>NPC.meera,r:4,label:'Talk to Meera',fn(){const q=SAVE.q[2];if(q===0)say('Meera, dam engineer','“It’s July and the monsoon is pouring! The reservoir is filling fast. Open the spillway shutters to keep the water below the red line, but if you open too many, the river floods the village. Keep it safe for 60 seconds.”',[{t:'I’m ready',fn(){SAVE.q[2]=1;S.month=6.4;S.auto=false;S.gates=0;S.res=35;qTimer=0;persist();renderQ();$('#dam').hidden=false}},{t:'Later'}]);else if(q===1){$('#dam').hidden=false}else say('Meera, dam engineer','“A dam stores rain for the dry months, makes electricity and protects the village from floods, but only if people manage it carefully.”')}},
+ {id:'kiosk',p:()=>({x:-86,z:-150}),r:4,label:'Open the dam controls',fn(){$('#dam').hidden=false}},
+ {id:'well',p:()=>WELL,r:4,label:'Look into the well',fn(){const low=S.month>=1.5&&S.month<5;say('The village well',low?'The water is far down. In summer no rain soaks into the ground, so the <b>water table</b> drops and wells get low.':'The water is close to the top! Monsoon rain soaked into the soil and laterite rock and filled the <b>groundwater</b>.')}},
+ {id:'canoe',p:()=>({x:canoe.position.x,z:canoe.position.z}),r:5,label:()=>S.mode==='boat'?'Get out of the canoe':'Get in the canoe',fn(){if(S.mode==='boat')leaveBoat();else{S.mode='boat';P.x=canoe.position.x;P.z=canoe.position.z;toast('Paddle along the river to the backwaters. Press Use near land to get out.')}}}];
+function leaveBoat(){for(let r=3;r<12;r++)for(let a=0;a<16;a++){const x=P.x+Math.cos(a/16*6.283)*r,z=P.z+Math.sin(a/16*6.283)*r;if(waterAt(x,z)-ground(x,z)<.2&&!blocked(x,z,0)){S.mode='walk';CANOE.x=P.x;CANOE.z=P.z;P.x=x;P.z=z;P.y=ground(x,z);return}}toast('Paddle closer to the bank first.')}
+
+/* ---------- player & input ---------- */
+const P={x:-20,z:roadZ(-20)+1,y:0,vy:0,yaw:Math.PI,face:Math.PI,cyaw:0,cpitch:.32,dist:11,phase:0,speed:0};P.y=ground(P.x,P.z);
+const keys={};let run=false,jx=0,jy=0;
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;keys[e.code]=true;
+ if(e.code==='KeyE')doAct();if(e.code==='KeyH')horn();if(e.code==='KeyL')openDeck();if(e.code==='Escape'){if(S.tour)exitTour();else{$('#deck').hidden=true;$('#dam').hidden=true;$('#quests').hidden=true;$('#dialog').hidden=true}}
+ if(e.code==='Space'&&!S.tour){if(S.mode==='drive'&&curV)curV.v*=.5;else jump();e.preventDefault()}if(S.tour&&e.code==='ArrowRight')$('#cNext').click();if(S.tour&&e.code==='ArrowLeft')$('#cBack').click()});
+addEventListener('keyup',e=>{keys[e.code]=false});
+function jump(){if(S.mode==='walk'&&P.vy===0&&Math.abs(P.y-walkY(P.x,P.z))<.2)P.vy=7}
+let dragId=null,lx=0,ly=0;
+canvas.addEventListener('pointerdown',e=>{if(dragId!==null)return;dragId=e.pointerId;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(e.pointerId!==dragId)return;P.cyaw-=(e.clientX-lx)*.006;P.cpitch=clamp(P.cpitch+(e.clientY-ly)*.004,.05,1.25);lx=e.clientX;ly=e.clientY});
+const endDrag=e=>{if(e.pointerId===dragId)dragId=null};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('wheel',e=>{P.dist=clamp(P.dist+e.deltaY*.01,4,40);e.preventDefault()},{passive:false});
+if(matchMedia('(pointer:coarse)').matches||'ontouchstart' in window)document.body.classList.add('touch');
+{const pad=$('#pad'),kn=$('#knob');let id=null;const mv=e=>{const r=pad.getBoundingClientRect();let dx=e.clientX-r.left-65,dy=e.clientY-r.top-65;const l=Math.hypot(dx,dy);if(l>50){dx*=50/l;dy*=50/l}jx=dx/50;jy=dy/50;kn.style.transform=`translate(${dx}px,${dy}px)`};
+ pad.addEventListener('pointerdown',e=>{id=e.pointerId;pad.setPointerCapture(id);mv(e)});pad.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});
+ const up=e=>{if(e.pointerId!==id)return;id=null;jx=jy=0;kn.style.transform=''};pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up)}
+$('#aUse').onclick=()=>doAct();$('#aJump').onclick=()=>{if(S.mode==='drive')horn();else jump()};$('#aRun').onclick=e=>{run=!run;e.currentTarget.classList.toggle('on',run)};
+$('#bSound').onclick=e=>{initAudio();soundOn=!soundOn;if(AC&&AC.state==='suspended')AC.resume();e.target.textContent=soundOn?'Sound on':'Sound off';if(soundOn&&S.mode==='drive'&&!eng)startEngine();if(!soundOn)stopEngine()};
+let nearAct=null;
+function doAct(){if(S.tour||!$('#dialog').hidden)return;if(S.mode==='drive'){exitAuto();return}if(nearAct)nearAct.fn()}
+
+function walkY(x,z){let y=ground(x,z);
+ if(Math.abs(x)<96){if(z>=-154.5&&z<=-146.5)y=Math.max(y,CREST);else if(z>-146.5&&z<-126)y=Math.max(y,CREST*(z+126)/(-20.5))}
+ const bz=roadZ(BRIDGEX);if(Math.abs(z-bz)<4&&Math.abs(x-BRIDGEX)<18)y=Math.max(y,3.3);
+ return y}
+function canStand(x,z){if(Math.abs(x)>338||Math.abs(z)>338)return false;
+ if(S.mode==='boat'){return waterAt(x,z)-ground(x,z)>.5}
+ const wy=walkY(x,z);if(wy>ground(x,z)+.5)return true;if(waterAt(x,z)-wy>1.1)return false;
+ if(z<-154.5&&z>-158&&Math.abs(x)<96)return false;
+ return !colliders.some(c=>Math.abs(x-c.x)<c.hw&&Math.abs(z-c.z)<c.hd)}
+
+/* ---------- learning cards ---------- */
+const ART={
+ rain:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#9fd3e8"/><circle cx="40" cy="30" r="16" fill="#ffd24a"/><path d="M130 110 180 40 240 110Z" fill="#3f6b3f"/><path d="M0 112Q60 104 130 112V140H0Z" fill="#1f6f73"/><g stroke="#fff" stroke-width="3" stroke-dasharray="4 5"><path d="M40 105V70"/><path d="M60 105V65"/><path d="M80 105V72"/></g><g fill="#fff"><ellipse cx="85" cy="40" rx="26" ry="12"/><ellipse cx="170" cy="30" rx="30" ry="13" fill="#8d99a3"/></g><path d="M110 40h28" stroke="#1d2a24" stroke-width="3" marker-end="url(#a)"/><g stroke="#4a6fa8" stroke-width="2"><path d="M160 48l-4 10M172 48l-4 10M184 48l-4 10"/></g><defs><marker id="a" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#1d2a24"/></marker></defs><text x="28" y="132" font-size="11" font-weight="800" fill="#fff">sea</text><text x="176" y="132" font-size="11" font-weight="800" fill="#fff">hills</text></svg>`,
+ dam:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#b9dcea"/><path d="M0 40 60 20 100 50V140H0Z" fill="#3f6b3f"/><path d="M0 60H112V140H0Z" fill="#2f8a86"/><path d="M112 40H126L150 140H112Z" fill="#bab4a6"/><path d="M150 132Q195 124 240 130V140H150Z" fill="#2f8a86"/><g stroke="#d43c2f" stroke-width="3"><path d="M30 64h20M30 82h34M30 100h48M30 118h62"/></g><text x="8" y="56" font-size="10" font-weight="800" fill="#1d2a24">push grows with depth</text></svg>`,
+ power:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#1c2b4a"/><path d="M10 40 60 80" stroke="#6a7a7e" stroke-width="10"/><circle cx="80" cy="90" r="20" fill="none" stroke="#9fd3e8" stroke-width="4"/><path d="M80 70v40M60 90h40M66 76l28 28M94 76l-28 28" stroke="#9fd3e8" stroke-width="3"/><rect x="112" y="76" width="30" height="28" rx="4" fill="#ffd24a"/><text x="127" y="95" font-size="12" font-weight="800" text-anchor="middle">G</text><path d="M142 90h16l6-10 8 20 8-20 6 10h14" fill="none" stroke="#ffe27a" stroke-width="3"/><circle cx="212" cy="80" r="12" fill="#ffe27a"/><rect x="207" y="92" width="10" height="8" fill="#ccc"/><text x="80" y="128" font-size="10" fill="#fff" text-anchor="middle">turbine</text><text x="127" y="128" font-size="10" fill="#fff" text-anchor="middle">generator</text><text x="212" y="128" font-size="10" fill="#fff" text-anchor="middle">bulb</text><text x="16" y="30" font-size="10" fill="#fff">water</text></svg>`,
+ river:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#cfe8d0"/><path d="M0 30 50 8 100 30V0H0Z" fill="#3f6b3f"/><path d="M40 0C60 40 20 60 90 80S150 110 240 112V140H130C120 120 60 110 40 90S20 30 30 0Z" fill="#2f8a86"/><path d="M180 112h60v28h-60Z" fill="#1f6f73"/><text x="190" y="104" font-size="10" font-weight="800" fill="#1d2a24">backwater</text><text x="70" y="20" font-size="10" font-weight="800" fill="#1d2a24">hills</text></svg>`,
+ paddy:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#f3e7c6"/><g font-size="9" font-weight="800" text-anchor="middle" fill="#1d2a24"><rect x="6" y="70" width="40" height="30" fill="#6b5236"/><text x="26" y="116">plough</text><rect x="52" y="70" width="40" height="30" fill="#6fb0b8"/><path d="M60 70v-8M70 70v-8M80 70v-8" stroke="#9bd46a" stroke-width="3"/><text x="72" y="116">sow</text><rect x="98" y="70" width="40" height="30" fill="#6fb0b8"/><path d="M104 70v-18M116 70v-18M128 70v-18" stroke="#6cc24a" stroke-width="4"/><text x="118" y="116">grow</text><rect x="144" y="70" width="40" height="30" fill="#5f4a30"/><path d="M150 70v-30M162 70v-30M174 70v-30" stroke="#d9b54a" stroke-width="4"/><text x="164" y="116">ripen</text><rect x="190" y="70" width="44" height="30" fill="#a58856"/><path d="M196 70v-6M208 70v-6M220 70v-6" stroke="#bfa060" stroke-width="4"/><text x="212" y="116">harvest</text></g></svg>`,
+ well:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#9fd3e8"/><rect y="40" width="240" height="30" fill="#6b5236"/><rect y="70" width="240" height="30" fill="#a65a35"/><rect y="100" width="240" height="40" fill="#2f8a86" opacity=".8"/><rect x="104" y="30" width="32" height="96" fill="#1d2a24"/><rect x="104" y="100" width="32" height="26" fill="#2f8a86"/><g stroke="#4a6fa8" stroke-width="2"><path d="M30 6l-4 12M50 6l-4 12M190 6l-4 12M210 6l-4 12"/></g><g stroke="#fff" stroke-dasharray="3 4" stroke-width="2"><path d="M30 44v50M200 44v50"/></g><text x="8" y="58" font-size="10" font-weight="800" fill="#fff">soil</text><text x="8" y="88" font-size="10" font-weight="800" fill="#fff">laterite</text><text x="8" y="122" font-size="10" font-weight="800" fill="#fff">water table</text></svg>`,
+ day:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#1c2b4a"/><circle cx="40" cy="70" r="22" fill="#ffd24a"/><circle cx="160" cy="70" r="36" fill="#2f8a86"/><path d="M160 34A36 36 0 0 1 160 106Z" fill="#0c1730"/><path d="M110 30q50-24 100 0" fill="none" stroke="#fff" stroke-width="2" marker-end="url(#b)"/><defs><marker id="b" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#fff"/></marker></defs><text x="128" y="128" font-size="10" fill="#fff">day</text><text x="176" y="128" font-size="10" fill="#fff">night</text><text x="22" y="110" font-size="10" fill="#fff">sun</text></svg>`,
+ coconut:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#f2c98a"/><path d="M110 140q6-60 14-100" stroke="#8b7355" stroke-width="8" fill="none"/><g fill="#3f7f2c"><path d="M124 40q40-20 70 10q-40-10-70-6Z"/><path d="M124 40q-40-24-74 4q40-12 74-1Z"/><path d="M124 40q20-30 10-40q4 20-12 38Z"/><path d="M124 40q30 6 50 40q-24-26-50-36Z"/><path d="M124 40q-30 8-46 40q22-28 46-37Z"/></g><g fill="#7a5a22"><circle cx="118" cy="48" r="6"/><circle cx="130" cy="50" r="6"/><circle cx="124" cy="56" r="6"/></g></svg>`,
+ lever:`<svg viewBox="0 0 240 140"><rect width="240" height="140" fill="#9fd3e8"/><rect y="104" width="240" height="36" fill="#1f6f73"/><path d="M110 104 120 84 130 104Z" fill="#5a3d22"/><path d="M30 64 210 100" stroke="#5a3d22" stroke-width="5"/><path d="M190 96h40l-6 24h-28Z" fill="none" stroke="#1d2a24" stroke-width="2" stroke-dasharray="3 3"/><circle cx="40" cy="78" r="12" fill="#777065"/><text x="22" y="56" font-size="10" font-weight="800">stones</text><text x="186" y="88" font-size="10" font-weight="800">net</text><text x="104" y="76" font-size="10" font-weight="800">pivot</text></svg>`};
+let artN=0;const art=k=>{const n=++artN;return ART[k].replace(/(id="|url\(#)([ab])/g,(m,p,c)=>p+c+n)};
+const Lb=(x,z,h,t)=>[x,(ground(x,z))+h,z,t];
+const CARDS=[
+ {id:'rain',t:'How rain happens',ml:'മഴ എങ്ങനെ ഉണ്ടാകുന്നു',bg:'#2f7fa0',art:'rain',
+  steps:[
+  {c:[70,24,340],l:[0,4,250],env:{month:4.4,time:12,rain:0,cloud:.3},fx:'vapour',lab:[[45,12,262,'Water vapour rises']],dia:'rain'},
+  {c:[40,70,300],l:[0,120,150],env:{month:5.2,time:13,rain:0,cloud:.9},lab:[[0,125,170,'Clouds of tiny droplets']]},
+  {c:[150,80,140],l:[0,60,-160],env:{month:5.6,time:14,rain:.1,cloud:1},fx:'wind',lab:[[0,70,-230,'Western Ghats (east)'],[0,10,240,'Arabian Sea side (west)']]},
+  {c:[110,60,-60],l:[0,45,-220],env:{month:6.3,time:15,rain:1,cloud:1},lab:[[80,50,-220,'Rain falls on the hills']],dia:'rain'},
+  {c:[-70,80,-110],l:[0,25,-240],env:{month:6.8,time:11,rain:.6,cloud:.9},lab:[[0,30,-240,'Reservoir fills up'],Lb(rx(-60),-60,2,'River flows to the sea')]}]},
+ {id:'dam',t:'How a dam works',ml:'അണക്കെട്ട്',bg:'#1f6f73',art:'dam',
+  steps:[
+  {c:[0,80,-40],l:[0,25,-200],env:{month:8,time:10,rain:.2},set:{gates:0},lab:[[0,CREST+3,-150,'Dam wall'],[0,32,-240,'Reservoir']]},
+  {c:[85,32,-118],l:[0,18,-150],env:{month:8,time:10},dia:'dam',lab:[[30,10,-133,'Thick base'],[0,CREST,-150,'Thin top']]},
+  {c:[35,48,-100],l:[0,30,-145],env:{month:6.5,time:12,rain:.9},set:{gates:3},lab:[[0,CREST+2,-155,'Shutters open'],[0,14,-133,'Water rushes out']]},
+  {c:[-60,58,-110],l:[-30,30,-155],env:{month:6.5,time:12,rain:.9},set:{gates:3},lab:[[-30,RED,-156,'Red line']]},
+  {c:[70,26,10],l:[20,2,-70],env:{month:6.5,time:12,rain:.9},set:{gates:4},lab:[Lb(rx(-30),-30,3,'River rising')]}]},
+ {id:'power',t:'From dam to bulb',ml:'വൈദ്യുതി',bg:'#24375e',art:'power',
+  steps:[
+  {c:[75,40,-70],l:[30,12,-140],env:{time:20,month:8},set:{turbine:true},lab:[[38,24,-152,'Penstock pipe'],Lb(PH.x,PH.z,8,'Power house')]},
+  {c:[52,12,-98],l:[PH.x,4,PH.z],env:{time:20,month:8},set:{turbine:true},dia:'power'},
+  {c:[90,30,-20],l:[40,6,10],env:{time:20.5,month:8},set:{turbine:true},fx:'flow',lab:[[44,8.5,-40,'Power line']]},
+  {c:[-10,16,80],l:[-50,4,30],env:{time:21,month:8},set:{turbine:true},lab:[Lb(TEA.x,TEA.z,6,'Tea shop lights')]},
+  {c:[0,130,90],l:[0,10,-60],env:{time:21.5,month:8},set:{turbine:true}}]},
+ {id:'river',t:'A river’s journey',ml:'പുഴയുടെ യാത്ര',bg:'#2f8a86',art:'river',
+  steps:[
+  {c:[-30,85,-200],l:[0,30,-260],env:{month:7,time:9,rain:.4}},
+  {c:[70,20,20],l:[rx(70),1,70],env:{month:6.5,time:11,rain:.8},lab:[Lb(rx(80),80,2,'Muddy monsoon river')]},
+  {c:[70,22,110],l:[30,1,150],env:{month:1.2,time:11,rain:0},set:{sluice:true},lab:[[ (SLU.x+PADDY.x0)/2,3,SLU.z,'Canal to the fields']]},
+  {c:[60,32,330],l:[0,0,250],env:{month:1.2,time:16},lab:[[0,2,262,'River meets the kayal']]}]},
+ {id:'paddy',t:'Growing rice',ml:'നെൽകൃഷി',bg:'#4f8f3a',art:'paddy',
+  steps:[
+  {c:[110,26,70],l:[150,1,160],env:{month:3.5,time:9},set:{sluice:true},dia:'paddy'},
+  {c:[110,18,90],l:[150,1,160],env:{month:5.5,time:9}},
+  {c:[105,16,95],l:[150,1,160],env:{month:6.5,time:10,rain:.3}},
+  {c:[100,14,100],l:[150,2,150],env:{month:7.5,time:17}},
+  {c:[110,20,90],l:[150,1,160],env:{month:8.5,time:10}}]},
+ {id:'well',t:'Where well water comes from',ml:'കിണർ',bg:'#a65a35',art:'well',
+  steps:[
+  {c:[WELL.x+14,ground(WELL.x,WELL.z)+9,WELL.z+14],l:[WELL.x,ground(WELL.x,WELL.z)+1,WELL.z],env:{month:6.5,time:11,rain:.8},dia:'well'},
+  {c:[WELL.x+10,ground(WELL.x,WELL.z)+6,WELL.z+8],l:[WELL.x,ground(WELL.x,WELL.z)+1,WELL.z],env:{month:7.5,time:11},dia:'well'},
+  {c:[WELL.x+12,ground(WELL.x,WELL.z)+7,WELL.z+12],l:[WELL.x,ground(WELL.x,WELL.z)+1,WELL.z],env:{month:3.5,time:13,rain:0}},
+  {c:[KULAM.x+22,14,KULAM.z+22],l:[KULAM.x,0,KULAM.z],env:{month:6,time:10,rain:.6},lab:[[KULAM.x,2,KULAM.z,'Village pond (kulam)']]}]},
+ {id:'day',t:'Day, night and the sun',ml:'പകലും രാത്രിയും',bg:'#24375e',art:'day',
+  steps:[
+  {c:[-60,30,120],l:[0,30,-200],env:{time:6.1,month:1,rain:0},dia:'day'},
+  {c:[-60,40,80],l:[0,0,0],env:{time:12,month:1,rain:0}},
+  {c:[-40,24,-20],l:[0,10,300],env:{time:17.9,month:1,rain:0}},
+  {c:[-20,40,60],l:[0,80,-100],env:{time:22,month:1,rain:0}}]},
+ {id:'coconut',t:'The coconut palm',ml:'തെങ്ങ് · കല്പവൃക്ഷം',bg:'#b07a2a',art:'coconut',
+  steps:[
+  {c:[-90,14,180],l:[-130,6,210],env:{time:10,month:1.5,rain:0},lab:[[-125,12,205,'Coconut grove']]},
+  {c:[-100,10,190],l:[-120,8,205],env:{time:11,month:1.5}},
+  {c:[-110,16,170],l:[-130,4,210],env:{time:15,month:1.5}}]},
+ {id:'kayal',t:'Backwaters and fishing',ml:'കായലും മീൻപിടിത്തവും',bg:'#1f6f73',art:'lever',
+  steps:[
+  {c:[20,30,330],l:[-60,0,300],env:{time:16,month:1.5,rain:0},lab:[[-60,6,300,'Kettuvallam houseboat']]},
+  {c:[NET.x-22,12,NET.z-18],l:[NET.x,4,NET.z+6],env:{time:17,month:1.5},dia:'lever',lab:[[NET.x,3,NET.z+12,'Net'],[NET.x,3,NET.z-4,'Stones']]},
+  {c:[NET.x-16,9,NET.z-10],l:[NET.x,3,NET.z+4],env:{time:17.5,month:1.5}}]}];
+
+const TEXT={"rain": {"en": {"b": "From the sea to the clouds to the hills, and back again.", "s": [["The sun heats the water", "The sun warms the sea and the backwaters. Some water turns into an invisible gas called <b>water vapour</b> and floats up. This is <b>evaporation</b>.", ["Water vapour rises"]], ["Vapour becomes clouds", "High up, the air is cold. The vapour cools and turns into tiny droplets of water. Billions of them together make a <b>cloud</b>. This is <b>condensation</b>.", ["Clouds of tiny droplets"]], ["The monsoon wind blows", "In June the <b>monsoon wind</b> blows from the Arabian Sea in the west. It pushes the clouds east, towards the hills of the <b>Western Ghats</b>.", ["Western Ghats (east)", "Arabian Sea side (west)"]], ["The hills squeeze out the rain", "The hills force the clouds to climb. They cool even more, the drops grow heavy, and it <b>rains</b>. That is why Kerala gets about three thousand millimetres of rain a year.", ["Rain falls on the hills"]], ["Back to the sea", "Rainwater runs down streams into the <b>reservoir</b> and the <b>river</b>, and the river carries it back to the sea. Then the sun heats it again. The <b>water cycle</b> never stops.", ["Reservoir fills up", "River flows to the sea"]]], "q": "Why does it rain so much on the Western Ghats?", "o": ["The hills push the clouds up, so they cool and drop their rain", "The moon pulls the clouds down", "The trees blow the clouds there"]}, "ml": {"b": "കടലിൽ നിന്ന് മേഘങ്ങളിലേക്ക്, മലകളിലേക്ക്, പിന്നെ തിരികെ കടലിലേക്ക്.", "s": [["സൂര്യൻ വെള്ളം ചൂടാക്കുന്നു", "സൂര്യൻ കടലിനെയും കായലിനെയും ചൂടാക്കുന്നു. കുറച്ചു വെള്ളം കണ്ണിനു കാണാൻ പറ്റാത്ത <b>നീരാവി</b>യായി മുകളിലേക്ക് ഉയരുന്നു. ഇതിനെ <b>ബാഷ്പീകരണം</b> എന്നു പറയുന്നു.", ["നീരാവി ഉയരുന്നു"]], ["നീരാവി മേഘമാകുന്നു", "ഉയരത്തിൽ വായു തണുത്തതാണ്. അവിടെ നീരാവി തണുത്ത് വളരെ ചെറിയ വെള്ളത്തുള്ളികളാകുന്നു. കോടിക്കണക്കിന് തുള്ളികൾ ചേർന്നാണ് ഒരു <b>മേഘം</b> ഉണ്ടാകുന്നത്. ഇതിനെ <b>ഘനീഭവനം</b> എന്നു പറയുന്നു.", ["ചെറുതുള്ളികളുടെ മേഘം"]], ["മൺസൂൺ കാറ്റ് വീശുന്നു", "ജൂൺ മാസത്തിൽ പടിഞ്ഞാറ് അറബിക്കടലിൽ നിന്ന് <b>മൺസൂൺ കാറ്റ്</b> വീശുന്നു. ഈ കാറ്റ് മേഘങ്ങളെ കിഴക്കുള്ള <b>പശ്ചിമഘട്ട</b> മലകളിലേക്ക് തള്ളിക്കൊണ്ടുപോകുന്നു.", ["പശ്ചിമഘട്ടം (കിഴക്ക്)", "അറബിക്കടൽ (പടിഞ്ഞാറ്)"]], ["മലകൾ മഴ പെയ്യിക്കുന്നു", "മലകൾ കാരണം മേഘങ്ങൾക്ക് മുകളിലേക്ക് കയറേണ്ടി വരുന്നു. അവ കൂടുതൽ തണുക്കുന്നു, തുള്ളികൾ വലുതും ഭാരമുള്ളതുമാകുന്നു, അങ്ങനെ <b>മഴ</b> പെയ്യുന്നു. അതുകൊണ്ടാണ് കേരളത്തിൽ ഒരു വർഷം ഏകദേശം മൂവായിരം മില്ലിമീറ്റർ മഴ കിട്ടുന്നത്.", ["മലകളിൽ മഴ"]], ["വീണ്ടും കടലിലേക്ക്", "മഴവെള്ളം ചെറിയ അരുവികളിലൂടെ ഒഴുകി <b>ജലസംഭരണി</b>യിലും <b>പുഴ</b>യിലും എത്തുന്നു. പുഴ അതിനെ തിരികെ കടലിലേക്ക് കൊണ്ടുപോകുന്നു. പിന്നെ സൂര്യൻ വീണ്ടും ചൂടാക്കുന്നു. <b>ജലചക്രം</b> ഒരിക്കലും നിൽക്കുന്നില്ല.", ["ജലസംഭരണി നിറയുന്നു", "പുഴ കടലിലേക്ക്"]]], "q": "പശ്ചിമഘട്ടത്തിൽ ഇത്രയധികം മഴ പെയ്യുന്നത് എന്തുകൊണ്ട്?", "o": ["മലകൾ മേഘങ്ങളെ മുകളിലേക്ക് തള്ളുന്നു, അങ്ങനെ അവ തണുത്ത് മഴ പെയ്യുന്നു", "ചന്ദ്രൻ മേഘങ്ങളെ താഴേക്ക് വലിക്കുന്നു", "മരങ്ങൾ മേഘങ്ങളെ അങ്ങോട്ട് ഊതിവിടുന്നു"]}}, "dam": {"en": {"b": "A wall across a valley that stores water and keeps us safe.", "s": [["A wall across the valley", "A <b>dam</b> is a strong wall built across a river valley. The water piles up behind it and makes a lake called a <b>reservoir</b>.", ["Dam wall", "Reservoir"]], ["Thick at the bottom", "Deep water pushes much harder than shallow water. So the dam is <b>thick at the bottom</b> and thinner at the top, like a triangle.", ["Thick base", "Thin top"]], ["Spillway shutters", "In heavy monsoon rain the reservoir fills fast. Engineers open the <b>spillway shutters</b> so extra water rushes out safely, before the dam gets too full.", ["Shutters open", "Water rushes out"]], ["Watching the red line", "A tall <b>level gauge</b> shows how full the reservoir is. If the water reaches the <b>red line</b>, the dam is almost full and more water must be let out.", ["Red line"]], ["Let it out slowly", "Opening too many shutters at once makes the river rise and <b>flood</b> the village. So engineers warn people first, then let the water out slowly and carefully.", ["River rising"]]], "q": "Why is a dam wall thicker at the bottom?", "o": ["Deep water pushes harder", "Fish live at the bottom", "It looks nicer"]}, "ml": {"b": "വെള്ളം സംഭരിച്ച് നമ്മെ സുരക്ഷിതരാക്കുന്ന ഒരു മതിൽ.", "s": [["താഴ്വരയ്ക്കു കുറുകെ ഒരു മതിൽ", "പുഴയുടെ താഴ്വരയ്ക്കു കുറുകെ കെട്ടുന്ന ബലമുള്ള ഒരു മതിലാണ് <b>അണക്കെട്ട്</b>. അതിനു പിന്നിൽ വെള്ളം കെട്ടിനിന്ന് ഒരു തടാകം ഉണ്ടാകുന്നു. അതിനെ <b>ജലസംഭരണി</b> എന്നു പറയുന്നു.", ["അണക്കെട്ട്", "ജലസംഭരണി"]], ["അടിയിൽ കട്ടി കൂടുതൽ", "ആഴമുള്ള വെള്ളം ആഴം കുറഞ്ഞ വെള്ളത്തേക്കാൾ വളരെ ശക്തിയായി തള്ളുന്നു. അതുകൊണ്ട് അണക്കെട്ടിന് <b>അടിയിൽ കട്ടി കൂടുതലും</b> മുകളിൽ കട്ടി കുറവുമാണ്, ഒരു ത്രികോണം പോലെ.", ["കട്ടിയുള്ള അടിഭാഗം", "കനം കുറഞ്ഞ മുകൾഭാഗം"]], ["സ്പിൽവേ ഷട്ടറുകൾ", "കനത്ത മഴക്കാലത്ത് ജലസംഭരണി വേഗം നിറയുന്നു. അണക്കെട്ട് അധികം നിറയുന്നതിനു മുമ്പ്, എഞ്ചിനീയർമാർ <b>സ്പിൽവേ ഷട്ടറുകൾ</b> തുറന്ന് അധികമുള്ള വെള്ളം സുരക്ഷിതമായി പുറത്തുവിടുന്നു.", ["ഷട്ടറുകൾ തുറന്നു", "വെള്ളം കുതിച്ചൊഴുകുന്നു"]], ["ചുവന്ന വരയിൽ ശ്രദ്ധ", "ഉയരമുള്ള ഒരു <b>അളവുകോൽ</b> ജലസംഭരണിയിൽ എത്ര വെള്ളം ഉണ്ടെന്ന് കാണിക്കുന്നു. വെള്ളം <b>ചുവന്ന വര</b>യിൽ എത്തിയാൽ അണക്കെട്ട് ഏകദേശം നിറഞ്ഞു എന്നാണ് അർത്ഥം. അപ്പോൾ കൂടുതൽ വെള്ളം തുറന്നുവിടണം.", ["ചുവന്ന വര"]], ["പതുക്കെ തുറന്നുവിടാം", "ഒറ്റയടിക്ക് ഒരുപാട് ഷട്ടറുകൾ തുറന്നാൽ പുഴ പെട്ടെന്ന് പൊങ്ങി ഗ്രാമത്തിൽ <b>വെള്ളപ്പൊക്കം</b> ഉണ്ടാകും. അതുകൊണ്ട് എഞ്ചിനീയർമാർ ആദ്യം ആളുകൾക്ക് മുന്നറിയിപ്പ് നൽകുന്നു. പിന്നെ ശ്രദ്ധയോടെ പതുക്കെ വെള്ളം തുറന്നുവിടുന്നു.", ["പുഴ പൊങ്ങുന്നു"]]], "q": "അണക്കെട്ടിന്റെ മതിലിന് അടിയിൽ കട്ടി കൂടുതൽ എന്തുകൊണ്ട്?", "o": ["ആഴമുള്ള വെള്ളം കൂടുതൽ ശക്തിയായി തള്ളുന്നു", "മീനുകൾ അടിയിൽ താമസിക്കുന്നു", "കാണാൻ ഭംഗിക്ക്"]}}, "power": {"en": {"b": "How falling water lights up the village at night.", "s": [["Water falls down a pipe", "A big pipe called a <b>penstock</b> carries water from the reservoir down to the <b>power house</b>. Falling water moves very fast.", ["Penstock pipe", "Power house"]], ["Spinning the turbine", "The rushing water spins a wheel called a <b>turbine</b>. The turbine turns a <b>generator</b>, and the generator makes <b>electricity</b>.", []], ["Along the wires", "Electricity travels along <b>wires</b> held up on poles, all the way to the village.", ["Power line"]], ["Lights on!", "In every house the electricity lights the <b>bulbs</b>. If the turbine stops, or the reservoir runs low in summer, the lights go out.", ["Tea shop lights"]], ["Clean, renewable power", "This is <b>hydroelectric power</b>. It makes no smoke, and every monsoon fills the reservoir again. Kerala gets a lot of its electricity this way, from dams like <b>Idukki</b>.", []]], "q": "What spins the turbine?", "o": ["Fast falling water", "The wind on the hills", "Coal smoke"]}, "ml": {"b": "വീഴുന്ന വെള്ളം രാത്രിയിൽ ഗ്രാമത്തെ എങ്ങനെ പ്രകാശിപ്പിക്കുന്നു.", "s": [["വെള്ളം പൈപ്പിലൂടെ താഴേക്ക്", "<b>പെൻസ്റ്റോക്ക്</b> എന്ന ഒരു വലിയ പൈപ്പ് ജലസംഭരണിയിൽ നിന്ന് വെള്ളം താഴെയുള്ള <b>പവർ ഹൗസി</b>ലേക്ക് എത്തിക്കുന്നു. താഴേക്ക് വീഴുന്ന വെള്ളത്തിന് വലിയ വേഗതയുണ്ട്.", ["പെൻസ്റ്റോക്ക് പൈപ്പ്", "പവർ ഹൗസ്"]], ["ടർബൈൻ കറങ്ങുന്നു", "കുതിച്ചൊഴുകുന്ന വെള്ളം <b>ടർബൈൻ</b> എന്ന ഒരു ചക്രത്തെ കറക്കുന്നു. ടർബൈൻ ഒരു <b>ജനറേറ്ററി</b>നെ കറക്കുന്നു. ജനറേറ്റർ <b>വൈദ്യുതി</b> ഉണ്ടാക്കുന്നു.", []], ["കമ്പികളിലൂടെ", "തൂണുകളിൽ ഉയർത്തിക്കെട്ടിയ <b>കമ്പികളിലൂടെ</b> വൈദ്യുതി ഗ്രാമം വരെ സഞ്ചരിക്കുന്നു.", ["വൈദ്യുതി ലൈൻ"]], ["വിളക്കുകൾ തെളിഞ്ഞു!", "ഓരോ വീട്ടിലും വൈദ്യുതി <b>ബൾബുകൾ</b> കത്തിക്കുന്നു. ടർബൈൻ നിന്നാലോ, വേനലിൽ ജലസംഭരണിയിൽ വെള്ളം കുറഞ്ഞാലോ, വിളക്കുകൾ അണയും.", ["ചായക്കടയിലെ വെളിച്ചം"]], ["ശുദ്ധമായ ഊർജ്ജം", "ഇതാണ് <b>ജലവൈദ്യുതി</b>. ഇത് പുക ഉണ്ടാക്കുന്നില്ല. ഓരോ മഴക്കാലവും ജലസംഭരണി വീണ്ടും നിറയ്ക്കുന്നു. <b>ഇടുക്കി</b> പോലുള്ള അണക്കെട്ടുകളിൽ നിന്നാണ് കേരളത്തിന് ധാരാളം വൈദ്യുതി കിട്ടുന്നത്.", []]], "q": "ടർബൈനെ കറക്കുന്നത് എന്താണ്?", "o": ["വേഗത്തിൽ താഴേക്ക് വീഴുന്ന വെള്ളം", "മലയിലെ കാറ്റ്", "കൽക്കരിപ്പുക"]}}, "river": {"en": {"b": "Follow the water from the hills to the backwaters.", "s": [["It starts in the hills", "Rivers begin as tiny streams in the hills, fed by rain and springs. Kerala has forty-four rivers, and they all start in the Western Ghats.", []], ["Brown in the monsoon", "In the monsoon the river turns <b>brown</b>. It carries soil washed off the land, called <b>silt</b>. Silt makes the fields along the river very fertile.", ["Muddy monsoon river"]], ["Water for fields and wells", "Farmers take water from the river through <b>canals</b> to grow rice. River water also soaks into the ground and keeps the <b>wells</b> full.", ["Canal to the fields"]], ["Meeting the backwaters", "At last the river reaches the <b>backwaters</b>, the kayal, where river water mixes with sea water. This salty-fresh water is called <b>brackish</b> water.", ["River meets the kayal"]]], "q": "Why does the river look brown in the monsoon?", "o": ["It carries soil washed from the land", "Someone paints it", "The sky is brown"]}, "ml": {"b": "മലകളിൽ നിന്ന് കായൽ വരെ വെള്ളത്തെ പിന്തുടരാം.", "s": [["മലകളിൽ തുടക്കം", "മഴയും ഉറവകളും കൊണ്ട് മലകളിൽ ചെറിയ അരുവികളായാണ് പുഴകൾ തുടങ്ങുന്നത്. കേരളത്തിൽ നാൽപ്പത്തിനാല് പുഴകളുണ്ട്. എല്ലാം പശ്ചിമഘട്ടത്തിൽ നിന്നാണ് തുടങ്ങുന്നത്.", []], ["മഴക്കാലത്ത് കലങ്ങിയ പുഴ", "മഴക്കാലത്ത് പുഴ <b>തവിട്ടു നിറ</b>മാകുന്നു. കരയിൽ നിന്ന് ഒലിച്ചുവരുന്ന മണ്ണ്, അഥവാ <b>എക്കൽ</b>, പുഴ കൊണ്ടുപോകുന്നു. ഈ എക്കൽ പുഴയോരത്തെ വയലുകളെ വളക്കൂറുള്ളതാക്കുന്നു.", ["കലങ്ങിയ മഴക്കാല പുഴ"]], ["വയലിനും കിണറിനും വെള്ളം", "കർഷകർ <b>കനാലുകളി</b>ലൂടെ പുഴവെള്ളം എടുത്ത് നെല്ല് വളർത്തുന്നു. പുഴവെള്ളം മണ്ണിലേക്ക് ഇറങ്ങി <b>കിണറുകളെ</b>യും നിറച്ചുനിർത്തുന്നു.", ["വയലിലേക്കുള്ള കനാൽ"]], ["കായലിൽ ചേരുന്നു", "ഒടുവിൽ പുഴ <b>കായലി</b>ൽ എത്തുന്നു. അവിടെ പുഴവെള്ളം കടൽവെള്ളവുമായി കലരുന്നു. ഈ ഉപ്പുകലർന്ന വെള്ളത്തെ <b>ഓരുവെള്ളം</b> എന്നു പറയുന്നു.", ["പുഴ കായലിൽ ചേരുന്നു"]]], "q": "മഴക്കാലത്ത് പുഴ തവിട്ടു നിറത്തിൽ കാണുന്നത് എന്തുകൊണ്ട്?", "o": ["കരയിൽ നിന്ന് ഒലിച്ചുവരുന്ന മണ്ണ് കൊണ്ടുപോകുന്നതിനാൽ", "ആരോ ചായം പൂശിയതിനാൽ", "ആകാശം തവിട്ടു നിറമായതിനാൽ"]}}, "paddy": {"en": {"b": "From muddy field to golden harvest.", "s": [["Plough and flood", "First, farmers plough the field and fill it with water from rain or a canal. Rice loves standing water.", []], ["Plant the seedlings", "Seeds are sprouted in a small nursery. Then the young <b>seedlings</b> are planted in rows in the wet field. This is called <b>transplanting</b>.", []], ["Growing green", "For about three months the rice grows tall and green, drinking the monsoon rain.", []], ["Golden grain", "When the grain is ready, the field turns <b>golden</b>. Each stalk holds many rice grains inside their husks.", []], ["Harvest time", "Farmers cut the rice, and only short <b>stubble</b> is left. Kerala grows two main rice crops a year, called <b>Virippu</b> and <b>Mundakan</b>.", []]], "q": "What does rice need while it is growing?", "o": ["Lots of standing water", "Snow", "Sand only"]}, "ml": {"b": "ചെളിവയലിൽ നിന്ന് സ്വർണ്ണക്കൊയ്ത്തിലേക്ക്.", "s": [["ഉഴുതുമറിച്ച് വെള്ളം കയറ്റുന്നു", "ആദ്യം കർഷകർ വയൽ ഉഴുതുമറിക്കുന്നു. പിന്നെ മഴവെള്ളമോ കനാൽവെള്ളമോ കൊണ്ട് വയൽ നിറയ്ക്കുന്നു. കെട്ടിനിൽക്കുന്ന വെള്ളം നെല്ലിന് വളരെ ഇഷ്ടമാണ്.", []], ["ഞാറു നടുന്നു", "വിത്തുകൾ ഒരു ചെറിയ <b>ഞാറ്റടി</b>യിൽ മുളപ്പിക്കുന്നു. പിന്നെ ആ ഇളം <b>ഞാറുകൾ</b> നനഞ്ഞ വയലിൽ വരിവരിയായി നടുന്നു. ഇതിനെ <b>ഞാറുനടീൽ</b> എന്നു പറയുന്നു.", []], ["പച്ചപ്പിൽ വളരുന്നു", "ഏകദേശം മൂന്നു മാസം നെല്ല് മഴവെള്ളം കുടിച്ച് പച്ചയായി ഉയർന്നു വളരുന്നു.", []], ["സ്വർണ്ണക്കതിർ", "നെന്മണികൾ പാകമാകുമ്പോൾ വയൽ <b>സ്വർണ്ണ നിറ</b>മാകുന്നു. ഓരോ കതിരിലും ഉമിക്കുള്ളിൽ ഒരുപാട് നെന്മണികളുണ്ട്.", []], ["കൊയ്ത്തുകാലം", "കർഷകർ നെല്ല് കൊയ്യുന്നു. ചെറിയ <b>കുറ്റികൾ</b> മാത്രം ബാക്കിയാകുന്നു. കേരളത്തിൽ ഒരു വർഷം രണ്ടു പ്രധാന നെൽകൃഷികളുണ്ട്, <b>വിരിപ്പും മുണ്ടകനും</b>.", []]], "q": "വളരുമ്പോൾ നെല്ലിന് എന്താണ് വേണ്ടത്?", "o": ["ധാരാളം കെട്ടിനിൽക്കുന്ന വെള്ളം", "മഞ്ഞ്", "മണൽ മാത്രം"]}}, "well": {"en": {"b": "The hidden water under our feet.", "s": [["Rain soaks in", "When it rains, some water runs into rivers, but a lot <b>soaks into the ground</b>. Kerala's red <b>laterite</b> rock is full of tiny holes that hold water.", []], ["The water table", "Underground, the water fills every gap. The top of this hidden water is called the <b>water table</b>. A well is a deep hole that reaches below it.", []], ["Low in summer", "In summer there is no rain to refill the ground. So the water table drops, and wells get <b>low</b>.", []], ["Saving rainwater", "Ponds, rain pits and <b>rainwater harvesting</b> from rooftops help rain soak into the ground. Then our wells stay full all year.", ["Village pond (kulam)"]]], "q": "Why do wells get low in summer?", "o": ["No rain refills the ground", "The well gets bigger", "Fish drink it"]}, "ml": {"b": "നമ്മുടെ കാലിനടിയിൽ ഒളിഞ്ഞിരിക്കുന്ന വെള്ളം.", "s": [["മഴ മണ്ണിലേക്ക് ഇറങ്ങുന്നു", "മഴ പെയ്യുമ്പോൾ കുറച്ചു വെള്ളം പുഴകളിലേക്ക് ഒഴുകുന്നു. പക്ഷേ ധാരാളം വെള്ളം <b>മണ്ണിലേക്ക് ഇറങ്ങുന്നു</b>. കേരളത്തിലെ <b>ചെങ്കല്ലി</b>ൽ വെള്ളം പിടിച്ചുവെക്കുന്ന ഒരുപാട് ചെറിയ സുഷിരങ്ങളുണ്ട്.", []], ["ഭൂജലനിരപ്പ്", "മണ്ണിനടിയിൽ എല്ലാ വിടവുകളിലും വെള്ളം നിറയുന്നു. ഈ ഒളിഞ്ഞിരിക്കുന്ന വെള്ളത്തിന്റെ മുകൾഭാഗമാണ് <b>ഭൂജലനിരപ്പ്</b>. അതിനു താഴെ വരെ എത്തുന്ന ആഴമുള്ള കുഴിയാണ് കിണർ.", []], ["വേനലിൽ വെള്ളം കുറയുന്നു", "വേനലിൽ മണ്ണിനെ വീണ്ടും നിറയ്ക്കാൻ മഴയില്ല. അതുകൊണ്ട് ഭൂജലനിരപ്പ് താഴുന്നു. കിണറുകളിൽ വെള്ളം <b>കുറയുന്നു</b>.", []], ["മഴവെള്ളം സംരക്ഷിക്കാം", "കുളങ്ങളും മഴക്കുഴികളും മേൽക്കൂരയിൽ നിന്നുള്ള <b>മഴവെള്ള സംഭരണ</b>വും മഴവെള്ളം മണ്ണിലേക്ക് ഇറങ്ങാൻ സഹായിക്കുന്നു. അങ്ങനെ വർഷം മുഴുവൻ നമ്മുടെ കിണറുകൾ നിറഞ്ഞിരിക്കും.", ["ഗ്രാമത്തിലെ കുളം"]]], "q": "വേനലിൽ കിണറുകളിൽ വെള്ളം കുറയുന്നത് എന്തുകൊണ്ട്?", "o": ["മണ്ണിനെ വീണ്ടും നിറയ്ക്കാൻ മഴയില്ലാത്തതിനാൽ", "കിണർ വലുതായതിനാൽ", "മീനുകൾ കുടിക്കുന്നതിനാൽ"]}}, "day": {"en": {"b": "Why the sun rises over the hills and sets over the sea.", "s": [["Sunrise in the east", "The Earth spins once every twenty-four hours. In Kerala the sun rises in the <b>east</b>, over the hills of the Western Ghats.", []], ["Noon", "At noon the sun is high in the sky. Look at the shadows. They are <b>short</b>.", []], ["Sunset over the sea", "In the evening the sun sets in the <b>west</b>, over the Arabian Sea. The shadows grow <b>long</b>.", []], ["Night", "Now our side of the Earth faces away from the sun. It is <b>night</b>, and we can see the moon and stars.", []]], "q": "Where does the sun set in Kerala?", "o": ["Over the Arabian Sea in the west", "Over the hills in the east", "It never sets"]}, "ml": {"b": "സൂര്യൻ മലകൾക്കു മുകളിൽ ഉദിച്ച് കടലിൽ അസ്തമിക്കുന്നത് എന്തുകൊണ്ട്.", "s": [["കിഴക്ക് സൂര്യോദയം", "ഭൂമി ഇരുപത്തിനാലു മണിക്കൂറിൽ ഒരു തവണ സ്വയം കറങ്ങുന്നു. കേരളത്തിൽ സൂര്യൻ <b>കിഴക്ക്</b>, പശ്ചിമഘട്ട മലകൾക്കു മുകളിൽ ഉദിക്കുന്നു.", []], ["ഉച്ച", "ഉച്ചയ്ക്ക് സൂര്യൻ ആകാശത്ത് വളരെ ഉയരത്തിലാണ്. നിഴലുകൾ നോക്കൂ. അവ <b>ചെറുതാണ്</b>.", []], ["കടലിൽ സൂര്യാസ്തമയം", "വൈകുന്നേരം സൂര്യൻ <b>പടിഞ്ഞാറ്</b>, അറബിക്കടലിൽ അസ്തമിക്കുന്നു. നിഴലുകൾ <b>നീളം</b> വെക്കുന്നു.", []], ["രാത്രി", "ഇപ്പോൾ ഭൂമിയുടെ നമ്മുടെ ഭാഗം സൂര്യനിൽ നിന്ന് തിരിഞ്ഞിരിക്കുന്നു. ഇത് <b>രാത്രി</b>യാണ്. നമുക്ക് ചന്ദ്രനെയും നക്ഷത്രങ്ങളെയും കാണാം.", []]], "q": "കേരളത്തിൽ സൂര്യൻ എവിടെയാണ് അസ്തമിക്കുന്നത്?", "o": ["പടിഞ്ഞാറ് അറബിക്കടലിൽ", "കിഴക്ക് മലകളിൽ", "സൂര്യൻ ഒരിക്കലും അസ്തമിക്കില്ല"]}}, "coconut": {"en": {"b": "Kalpavriksha: the tree that gives everything.", "s": [["Kalpavriksha", "Keralites call the coconut palm <b>Kalpavriksha</b>, the tree that gives everything. It loves sandy soil, sun and rain.", ["Coconut grove"]], ["Food and oil", "Tender coconut <b>water</b> is a drink. The white <b>flesh</b> goes into curries, and it is pressed to make <b>coconut oil</b>.", []], ["Rope, roofs and brooms", "The husk makes <b>coir</b> rope and mats. Dried leaves once made <b>thatched roofs</b>. The leaf spines make brooms, and the trunk is used as wood.", []]], "q": "What is coir made from?", "o": ["The coconut husk", "The coconut water", "The roots"]}, "ml": {"b": "കല്പവൃക്ഷം: എല്ലാം തരുന്ന മരം.", "s": [["കല്പവൃക്ഷം", "മലയാളികൾ തെങ്ങിനെ <b>കല്പവൃക്ഷം</b> എന്നു വിളിക്കുന്നു, എല്ലാം തരുന്ന മരം. മണൽ കലർന്ന മണ്ണും വെയിലും മഴയും തെങ്ങിന് വളരെ ഇഷ്ടമാണ്.", ["തെങ്ങിൻതോപ്പ്"]], ["ഭക്ഷണവും എണ്ണയും", "<b>ഇളനീർ</b> കുടിക്കാം. വെളുത്ത <b>തേങ്ങ</b> കറികളിൽ ചേർക്കുന്നു. തേങ്ങ ആട്ടി <b>വെളിച്ചെണ്ണ</b> ഉണ്ടാക്കുന്നു.", []], ["കയർ, മേൽക്കൂര, ചൂൽ", "ചകിരിയിൽ നിന്ന് <b>കയറും</b> പായയും ഉണ്ടാക്കുന്നു. ഉണങ്ങിയ ഓല പണ്ട് <b>മേൽക്കൂര</b> മേയാൻ ഉപയോഗിച്ചിരുന്നു. ഈർക്കിൽ കൊണ്ട് ചൂലുണ്ടാക്കുന്നു. തെങ്ങിൻതടി മരപ്പണിക്ക് ഉപയോഗിക്കുന്നു.", []]], "q": "കയർ എന്തിൽ നിന്നാണ് ഉണ്ടാക്കുന്നത്?", "o": ["ചകിരിയിൽ നിന്ന്", "ഇളനീരിൽ നിന്ന്", "വേരുകളിൽ നിന്ന്"]}}, "kayal": {"en": {"b": "Kayal, houseboats and the see-saw fishing net.", "s": [["The kayal", "The <b>backwaters</b> are lakes and canals next to the sea. Long ago, <b>kettuvallam</b> boats carried rice and spices along them. Today many are houseboats.", ["Kettuvallam houseboat"]], ["The cheena vala", "The <b>Chinese fishing net</b> works like a <b>see-saw</b>. A big net hangs on one end of a long pole, and heavy stones hang on the other.", ["Net", "Stones"]], ["A lever lifts the catch", "When the fishers walk along the pole, the net dips into the water. When they step back, the stones lift the net out, full of fish. That is a <b>lever</b> at work!", []]], "q": "What helps lift the Chinese fishing net?", "o": ["Heavy stones on the other end", "A motor", "Balloons"]}, "ml": {"b": "കായൽ, കെട്ടുവള്ളം, സീസോ പോലെയുള്ള ചീനവല.", "s": [["കായൽ", "കടലിനോട് ചേർന്നുള്ള തടാകങ്ങളും തോടുകളുമാണ് <b>കായലുകൾ</b>. പണ്ട് <b>കെട്ടുവള്ളങ്ങൾ</b> ഇതിലൂടെ അരിയും സുഗന്ധവ്യഞ്ജനങ്ങളും കൊണ്ടുപോയിരുന്നു. ഇന്ന് പലതും ഹൗസ്ബോട്ടുകളാണ്.", ["കെട്ടുവള്ളം"]], ["ചീനവല", "<b>ചീനവല</b> ഒരു <b>സീസോ</b> പോലെയാണ് പ്രവർത്തിക്കുന്നത്. നീണ്ട ഒരു തടിയുടെ ഒരറ്റത്ത് വലിയ വല തൂങ്ങിക്കിടക്കുന്നു. മറ്റേ അറ്റത്ത് ഭാരമുള്ള കല്ലുകൾ തൂങ്ങുന്നു.", ["വല", "കല്ലുകൾ"]], ["ഉത്തോലകം മീൻ പൊക്കുന്നു", "മീൻപിടുത്തക്കാർ തടിയിലൂടെ നടക്കുമ്പോൾ വല വെള്ളത്തിലേക്ക് താഴുന്നു. അവർ പിന്നോട്ട് മാറുമ്പോൾ കല്ലുകൾ വലയെ മീനുകളോടെ മുകളിലേക്ക് പൊക്കുന്നു. ഇതാണ് <b>ഉത്തോലക</b>ത്തിന്റെ പ്രവർത്തനം.", []]], "q": "ചീനവല പൊക്കാൻ സഹായിക്കുന്നത് എന്താണ്?", "o": ["മറ്റേ അറ്റത്തുള്ള ഭാരമുള്ള കല്ലുകൾ", "ഒരു മോട്ടോർ", "ബലൂണുകൾ"]}}};
+let LANG='ml';try{LANG=localStorage.getItem('ngramam-lang')||'ml'}catch(e){}
+const UI={ml:{scene:(a,b)=>`രംഗം ${a} / ${b}`,next:'അടുത്തത്',back:'പിന്നോട്ട്',exit:'പുറത്ത്',quiz:'ക്വിസ്',quizK:'ചെറിയ ക്വിസ്',right:'<b>ശരിയാണ്! കാർഡ് പൂർത്തിയായി.</b> ഗ്രാമത്തിലേക്ക് മടങ്ങാൻ പുറത്ത് അമർത്തുക.',wrong:'അല്ല. മറ്റൊരു ഉത്തരം നോക്കൂ!',other:'English',voice:'ശബ്ദം',auto:'ഓട്ടോ',play:'കാണാം',scenes:'രംഗങ്ങൾ',card:'കാർഡ്',deckT:'പഠന കാർഡുകൾ',deckP:'ഒരു കാർഡ് തിരഞ്ഞെടുക്കൂ. ഗ്രാമം അത് ഘട്ടം ഘട്ടമായി കാണിച്ചുതരും.',done:'പൂർത്തിയായി'},
+ en:{scene:(a,b)=>`Scene ${a} of ${b}`,next:'Next',back:'Back',exit:'Exit',quiz:'Quiz',quizK:'Quick quiz',right:'<b>Correct! Card mastered.</b> Press Exit to go back to the village, or pick another card.',wrong:'Not quite. Try another answer!',other:'മലയാളം',voice:'Voice',auto:'Auto-play',play:'Play the tour',scenes:'scenes',card:'Card',deckT:'Learning cards',deckP:'Pick a card. The village plays it out for you, step by step.',done:'Mastered'}};
+const tx=id=>TEXT[id][LANG];
+function renderDeck(){const u=UI[LANG];$('#deck header h2').textContent=u.deckT;$('#deck header p').textContent=u.deckP;$('#dLang').textContent=u.other;
+ $('#cards').innerHTML=CARDS.map((c,i)=>{const big=LANG==='ml'?c.ml:c.t,small=LANG==='ml'?c.t:c.ml;return`<button class="lc" data-i="${i}"><div class="art" style="background:${c.bg}"><span class="num">${u.card} ${i+1} / ${CARDS.length}</span>${SAVE.cards.includes(c.id)?`<span class="done">${u.done}</span>`:''}${art(c.art)}</div><div class="body"><h3>${big}</h3><div class="ml">${small}</div><p>${tx(c.id).b}</p><div class="go">${c.steps.length} ${u.scenes} · ${u.play}</div></div></button>`}).join('')}
+function openDeck(){if(S.tour)return;renderDeck();$('#deck').hidden=false;$('#cards').querySelector('.lc').focus()}
+$('#bLearn').onclick=openDeck;$('#dClose').onclick=()=>$('#deck').hidden=true;
+$('#cards').onclick=e=>{const b=e.target.closest('.lc');if(b){$('#deck').hidden=true;startTour(+b.dataset.i)}};
+$('#dPrev').onclick=()=>$('#cards').scrollBy({left:-280,behavior:'smooth'});$('#dNext').onclick=()=>$('#cards').scrollBy({left:280,behavior:'smooth'});
+function setLang(l){LANG=l;try{localStorage.setItem('ngramam-lang',l)}catch(e){}if(!$('#deck').hidden)renderDeck();if(S.tour){if(S.tour.k>=CARDS[S.tour.i].steps.length)quiz();else goStep(S.tour.k,true)}tourButtons()}
+$('#dLang').onclick=()=>setLang(LANG==='ml'?'en':'ml');$('#cLang').onclick=()=>setLang(LANG==='ml'?'en':'ml');
+
+/* ---------- tour + voice ---------- */
+const camLook=new THREE.Vector3();let tw=null,chapT=0,autoT=0;
+let voiceOn=true,autoOn=true;try{voiceOn=localStorage.getItem('ngramam-voice')!=='0';autoOn=localStorage.getItem('ngramam-auto')!=='0'}catch(e){}
+const VO=new Audio();VO.preload='auto';
+function tourButtons(){const u=UI[LANG];$('#speak').textContent=u.voice;$('#speak').classList.toggle('on',voiceOn);$('#cAuto').textContent=u.auto;$('#cAuto').classList.toggle('on',autoOn);$('#cLang').textContent=u.other;$('#cBack').textContent=u.back;$('#cExit').textContent=u.exit}
+$('#speak').onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('ngramam-voice',voiceOn?'1':'0')}catch(e){}tourButtons();if(!voiceOn)VO.pause();else if(S.tour)playVO()};
+$('#cAuto').onclick=()=>{autoOn=!autoOn;try{localStorage.setItem('ngramam-auto',autoOn?'1':'0')}catch(e){}tourButtons();clearTimeout(autoT);if(autoOn&&S.tour&&(VO.paused||!voiceOn))scheduleNext(4000)}
+function clip(){const T=S.tour;if(!T)return'';const c=CARDS[T.i];return`vo/${LANG}/${c.id}-${T.k>=c.steps.length?'q':T.k}.mp3`}
+function playVO(){clearTimeout(autoT);VO.pause();if(!S.tour)return;if(!voiceOn){if(autoOn&&S.tour.k<CARDS[S.tour.i].steps.length)scheduleNext(readMs());return}
+ VO.src=clip();VO.currentTime=0;const p=VO.play();if(p&&p.catch)p.catch(()=>{if(autoOn)scheduleNext(readMs())})}
+function readMs(){const T=S.tour;const c=CARDS[T.i];const t=tx(c.id).s[T.k];return t?Math.max(7000,(t[0]+t[1]).replace(/<[^>]+>/g,'').length*75):8000}
+function scheduleNext(ms){clearTimeout(autoT);autoT=setTimeout(()=>{if(S.tour&&autoOn&&S.tour.k<CARDS[S.tour.i].steps.length)goStep(S.tour.k+1)},ms)}
+VO.addEventListener('ended',()=>{if(S.tour&&autoOn&&S.tour.k<CARDS[S.tour.i].steps.length)scheduleNext(1600)});
+VO.addEventListener('error',()=>{if(S.tour&&autoOn)scheduleNext(readMs())});
+function startTour(i){const c=CARDS[i];clearTimeout(chapT);S.tour={i,k:-1,saved:{month:S.month,time:S.time,gates:S.gates,turbine:S.turbine,auto:S.auto,res:S.res,sluice:S.sluice,playing:S.playing}};S.playing=false;
+ if(S.mode==='drive')stopEngine();
+ $('#hud').hidden=true;$('#dam').hidden=true;$('#quests').hidden=true;const T=$('#tour');T.hidden=false;requestAnimationFrame(()=>T.classList.add('on'));tourButtons();
+ const u=UI[LANG];$('#chK').textContent=`${u.card} ${i+1} · ${c.steps.length} ${u.scenes}`;$('#chT').textContent=LANG==='ml'?c.ml:c.t;$('#chM').textContent=LANG==='ml'?c.t:c.ml;$('#chap').classList.add('on');$('#cap').classList.remove('on');
+ VO.src=`vo/${LANG}/${c.id}-0.mp3`;VO.load();
+ chapT=setTimeout(()=>{$('#chap').classList.remove('on');goStep(0)},2000);goStepCam(c.steps[0])}
+function goStepCam(st){tw={from:camera.position.clone(),fromL:camLook.clone(),to:new THREE.Vector3(...st.c),toL:new THREE.Vector3(...st.l),t:0}}
+function goStep(k,same){const T=S.tour;if(!T)return;const c=CARDS[T.i];if(k>=c.steps.length)return quiz();T.k=Math.max(0,k);const st=c.steps[T.k],t=tx(c.id).s[T.k],u=UI[LANG];
+ if(!same){S.env={rain:st.env&&st.env.rain,cloud:st.env&&st.env.cloud};if(st.env){if(st.env.month!=null)S.month=st.env.month;if(st.env.time!=null)S.time=st.env.time}
+ const s=st.set||{};S.gates=s.gates!=null?s.gates:T.saved.gates;if(s.gates!=null)S.auto=false;S.turbine=s.turbine!=null?s.turbine:T.saved.turbine;S.sluice=s.sluice!=null?s.sluice:T.saved.sluice;if(st.set&&st.set.turbine&&S.res<24)S.res=28;
+ if(T.i===1&&T.k>=2&&S.res<34)S.res=34;goStepCam(st);vapour.visible=st.fx==='vapour';S.fx=st.fx||''}
+ setLabels((st.lab||[]).map((p,j)=>[p[0],p[1],p[2],t[2][j]||p[3]]));
+ $('#cK').textContent=`${LANG==='ml'?c.ml:c.t} · ${u.scene(T.k+1,c.steps.length)}`;$('#cT').textContent=t[0];$('#cX').innerHTML=t[1];$('#cD').innerHTML=st.dia?art(st.dia):'';$('#cO').innerHTML='';
+ $('#cDots').innerHTML=c.steps.map((_,j)=>`<i class="${j===T.k?'on':''}"></i>`).join('');$('#cBack').disabled=T.k===0;$('#cNext').textContent=T.k===c.steps.length-1?u.quiz:u.next;$('#cNext').hidden=false;
+ $('#cap').classList.add('on');playVO()}
+function quiz(){const T=S.tour,c=CARDS[T.i],q=tx(c.id),u=UI[LANG];T.k=c.steps.length;clearTimeout(autoT);setLabels([]);$('#cK').textContent=(LANG==='ml'?c.ml:c.t)+' · '+u.quizK;$('#cT').textContent=q.q;$('#cX').innerHTML='';$('#cD').innerHTML='';$('#cNext').hidden=true;$('#cDots').innerHTML='';$('#cBack').disabled=false;
+ const order=q.o.map((t,i)=>[t,i]).sort((a,b)=>hash(a[1]+T.i,3)-hash(b[1]+T.i,3));
+ $('#cO').innerHTML=order.map(([t,i])=>`<button data-a="${i}">${t}</button>`).join('');
+ $('#cO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.a===0;b.classList.add(ok?'right':'wrong');if(ok){$('#cO').querySelectorAll('button').forEach(x=>x.disabled=true);if(!SAVE.cards.includes(c.id)){SAVE.cards.push(c.id);persist();renderQ()}ding();$('#cX').innerHTML=UI[LANG].right}else $('#cX').textContent=UI[LANG].wrong};
+ playVO()}
+$('#cNext').onclick=()=>{if(S.tour)goStep(S.tour.k+1)};$('#cBack').onclick=()=>{if(S.tour&&S.tour.k>0)goStep(Math.min(S.tour.k,CARDS[S.tour.i].steps.length)-1)};
+$('#cExit').onclick=()=>exitTour();
+function exitTour(){const T=S.tour;if(!T)return;clearTimeout(chapT);clearTimeout(autoT);VO.pause();Object.assign(S,T.saved);S.tour=null;S.env={};S.fx='';vapour.visible=false;setLabels([]);
+ $('#tour').classList.remove('on');$('#cap').classList.remove('on');setTimeout(()=>{if(!S.tour)$('#tour').hidden=true},600);$('#hud').hidden=false;renderQ()}
+let LABELS=[];function setLabels(arr){const box=$('#labels');box.innerHTML='';LABELS=arr.map(([x,y,z,t])=>{const e=document.createElement('div');e.className='lbl';e.innerHTML='<i></i><span></span>';e.querySelector('span').textContent=t;box.appendChild(e);return{e,v:new THREE.Vector3(x,y,z)}})}
+
+/* ---------- minimap ---------- */
+const mini=$('#mini'),mctx=mini.getContext('2d'),MW=170;const base=document.createElement('canvas');base.width=base.height=MW;
+{const g=base.getContext('2d'),img=g.createImageData(MW,MW),c=new THREE.Color();for(let v=0;v<MW;v++)for(let u=0;u<MW;u++){const z=HALF-u/MW*700,x=v/MW*700-HALF,h=ground(x,z);let col;
+ if((z>190&&h<.4)||(z>DAMZ&&Math.abs(x-rx(z))<9)||(z<DAMZ-3&&Math.abs(x)<100&&h<31)||(Math.abs(x-KULAM.x)<KULAM.h&&Math.abs(z-KULAM.z)<KULAM.h))col=0x2f8a86;else if(x>PADDY.x0&&x<PADDY.x1&&z>PADDY.z0&&z<PADDY.z1)col=0x9cc85a;else if(Math.abs(x)<96&&z<-146&&z>-155)col=0xbab4a6;else c.setHex(0x4f8f3a).lerp(new THREE.Color(0x1f3d1d),clamp(h/60,0,1)),col=c.getHex();
+ const i=(v*MW+u)*4;img.data[i]=col>>16;img.data[i+1]=col>>8&255;img.data[i+2]=col&255;img.data[i+3]=255}g.putImageData(img,0,0);
+ const tm=(x,z)=>[(-z+HALF)/700*MW,(x+HALF)/700*MW];g.lineCap='round';
+ ROADS.forEach((r,i)=>{g.strokeStyle=i?'#c98a5a':'#e8e0d0';g.lineWidth=i?1.5:2.5;g.beginPath();r.forEach(([x,z],j)=>{const[a,b]=tm(x,z);j?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()});
+ g.fillStyle='#b5532f';HOUSES.forEach(([x,z])=>{const[a,b]=tm(x,z);g.fillRect(a-1.5,b-1.5,3,3)});[TEA,SCH,NAL,PH].forEach(p=>{const[a,b]=tm(p.x,p.z);g.fillRect(a-2.5,b-2.5,5,5)})}
+const tmap=(x,z)=>[(-z+HALF)/700*MW,(x+HALF)/700*MW];
+function drawMini(){mctx.drawImage(base,0,0);const mk=(p,col)=>{const[a,b]=tmap(p.x,p.z);mctx.fillStyle=col;mctx.beginPath();mctx.arc(a,b,4.5,0,7);mctx.fill();mctx.strokeStyle='#fff';mctx.lineWidth=1.5;mctx.stroke()};
+ if(SAVE.q[0]===0)mk(NPC.appu,'#ffd24a');if(SAVE.q[0]===1)mk(SLU,'#ffd24a');if(SAVE.q[1]===0)mk(NPC.kunj,'#ffd24a');if(SAVE.q[1]===1)mk({x:PH.x,z:PH.z+7},'#ffd24a');if(SAVE.q[2]<2)mk(NPC.meera,'#ffd24a');
+ VEH.forEach(v=>{if(v===curV)return;const[x,y]=tmap(v.x,v.z);mctx.fillStyle='#f2c230';mctx.fillRect(x-3,y-3,6,6);mctx.strokeStyle='#1b1b1b';mctx.lineWidth=1;mctx.strokeRect(x-3,y-3,6,6)});
+ const[a,b]=tmap(P.x,P.z),fx=Math.sin(P.face),fz=Math.cos(P.face);const ang=Math.atan2(-fz,-fx);mctx.save();mctx.translate(a,b);mctx.rotate(ang);mctx.fillStyle='#e8743b';mctx.strokeStyle='#fff';mctx.lineWidth=2;mctx.beginPath();mctx.moveTo(0,-8);mctx.lineTo(6,6);mctx.lineTo(0,3);mctx.lineTo(-6,6);mctx.closePath();mctx.fill();mctx.stroke();mctx.restore()}
+function placeName(){const near=(p,r)=>Math.hypot(P.x-p.x,P.z-p.z)<r;
+ if(Math.abs(P.x)<100&&P.z<-140&&P.z>-160)return'On the dam';if(P.z<DAMZ-3&&Math.abs(P.x)<110)return'Reservoir';if(near(PH,30))return'Power house';if(P.x>PADDY.x0-5&&P.x<PADDY.x1+5&&P.z>PADDY.z0-5&&P.z<PADDY.z1+5)return'Paddy fields · വയൽ';
+ if(P.z>230)return'Backwaters · കായൽ';if(near(TEA,25))return'Tea shop · ചായക്കട';if(near(SCH,30))return'School';if(near(NAL,30))return'Nalukettu';if(near(KULAM,25))return'Village pond · കുളം';if(P.z<-100||ground(P.x,P.z)>12)return'Western Ghats hills';if(P.z>DAMZ&&Math.abs(P.x-rx(P.z))<20)return'River · പുഴ';if(Math.abs(P.z-roadZ(P.x))<25)return'Village street';return'Coconut groves'}
+
+/* ---------- main loop ---------- */
+const clock=new THREE.Clock();let W_in=0,W_out=0,frame=0,chirpT=0;
+const sunDir=new THREE.Vector3(),tmpV=new THREE.Vector3(),skyCol=new THREE.Color(),cA=new THREE.Color(),cB=new THREE.Color();
+const C_DAY=new THREE.Color(0x8fcbe8),C_GREY=new THREE.Color(0x9aa4ab),C_NIGHT=new THREE.Color(0x0d1830),C_SET=new THREE.Color(0xf0a060),C_MUD=new THREE.Color(0x8a6a3e),C_TEAL=new THREE.Color(0x2f8a86);
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);S.simT+=dt;frame++;
+ if(S.playing&&!S.tour)S.time=(S.time+dt/10)%24;
+ const m=S.month,rb=interp(RAIN,m);
+ /* weather */
+ let rn=rb>.18?clamp(rb*(.72+.45*Math.sin(S.simT*.09)+.15*Math.sin(S.simT*.31)),0,1):0;
+ if(m>=9&&m<11)rn*=(S.time>13&&S.time<21)?1.5:.35;
+ if(S.env.rain!=null)rn=S.env.rain;S.rain=lerp(S.rain,clamp(rn,0,1),1-Math.exp(-dt*1.5));
+ S.cloud=S.env.cloud!=null?S.env.cloud:Math.max(interp(CLOUD,m),S.rain);
+ const lush=interp(LUSH,m);if(Math.abs(lush-lastLush)>.03)paintTerrain(lush);
+ /* sun */
+ const ha=(S.time-6)/12*Math.PI,decl=23.4*Math.sin(2*Math.PI*(m*30.4-80)/365),tilt=Math.sin((10-decl)*Math.PI/180);
+ sunDir.set(tilt*.9,Math.sin(ha),-Math.cos(ha)).normalize();const el=sunDir.y;
+ const day=sstep(-.12,.18,el),setF=clamp(1-Math.abs(el-.04)/.22,0,1)*(1-S.cloud*.6);
+ skyCol.copy(C_NIGHT).lerp(cA.copy(C_DAY).lerp(C_GREY,S.cloud*.75),day).lerp(C_SET,setF*.65);
+ if(S.flash>0){skyCol.lerp(cB.setRGB(1,1,1),S.flash*.6);S.flash=Math.max(0,S.flash-dt*5)}
+ const winter=(m>=11||m<1.5)?1:0,mist=winter*sstep(4,6,S.time)*(1-sstep(8,10,S.time))*.8;
+ scene.background=skyCol;scene.fog.color.copy(skyCol);const far=lerp(620,230,Math.max(S.rain*.85,mist));scene.fog.far=far;scene.fog.near=far*.22;
+ const moonDir=tmpV.copy(sunDir).negate();const useSun=el>-.06;
+ sun.position.copy(useSun?sunDir:moonDir).multiplyScalar(250).add(kid.g.position);sun.target.position.copy(kid.g.position);
+ sun.intensity=useSun?day*(1-S.cloud*.55)*1.05:(1-day)*.38*(1-S.cloud*.6);sun.color.setRGB(1,lerp(.75,1,clamp(el*4,0,1)),lerp(.55,.97,clamp(el*4,0,1)));
+ if(!useSun)sun.color.setHex(0xaabbee);
+ hemi.intensity=.22+day*.45+S.flash*1.5;hemi.color.copy(skyCol).lerp(cB.setRGB(1,1,1),.4);amb.intensity=.1+(1-day)*.16;
+ sunDisc.position.copy(camera.position).addScaledVector(sunDir,800);sunDisc.visible=el>-.1&&S.cloud<.95;
+ moonDisc.position.copy(camera.position).addScaledVector(moonDir,800);moonDisc.visible=moonDir.y>-.1;
+ stars.position.copy(camera.position);stars.material.opacity=(1-day)*(1-S.cloud*.85);stars.visible=day<.95;
+ /* thunder */
+ if(m>=9&&m<11.2&&S.rain>.45&&Math.random()<dt*.18){S.flash=1;thunder()}
+ if(S.rain>.85&&Math.random()<dt*.04){S.flash=.7;thunder()}
+ /* water */
+ if(S.auto&&!S.tour){const want=clamp(Math.round((S.res-31.5)*1.2+S.rain*2.2),0,5);if(frame%30===0)S.gates=want}
+ W_in=.012+S.rain*.16;const f=clamp((S.res-27)/8,0,1.3),spill=S.gates*.05*f,turb=power()?.02:0,evap=S.rain<.05?.004:0,over=S.res>38.5?.25:0;W_out=spill+turb+evap+over;
+ if(!S.tour||S.tour.i!==1)S.res=clamp(S.res+(W_in-W_out)*dt,16,38.8);
+ S.boost=S.rain*.6+spill*9+turb*5+over*6;S.boostSm=lerp(S.boostSm,S.boost,1-Math.exp(-dt*.6));
+ S.sea=.4+interp(RAIN,m)*.35;sea.position.y=S.sea;resv.position.y=S.res;
+ if(Math.abs(S.boostSm-rBuilt)>.02||frame%60===0)buildRiver();
+ riverMat.color.copy(C_TEAL).lerp(C_MUD,clamp((rb-.3)*1.4,0,.85));
+ GX.forEach((_,i)=>{const open=i<S.gates;gateMeshes[i].position.y=lerp(gateMeshes[i].position.y,CREST-2+(open?5:0),dt*2);spills[i].material.opacity=lerp(spills[i].material.opacity,open&&f>0?.85:0,dt*2)});
+ spillTex.offset.y-=dt*2.2;foam.material.opacity=Math.min(.7,S.gates*f*.18);
+ canal.visible=S.sluice;sluGate.position.y=ground(SLU.x,SLU.z)+1.2+(S.sluice?2.6:0);updatePaddy();
+ /* power & lights */
+ const night=1-day,pw=power();winMat.emissiveIntensity=night*(pw?1.1:.06);lampMat.color.setHex(night>.4&&pw?0xffe7a0:0x555555);
+ dots.visible=pw&&(night>.3||S.fx==='flow');if(dots.visible){const mm=new THREE.Matrix4();for(let i=0;i<40;i++){const t=((i/40)+S.simT*.05)%1;mm.makeTranslation(...wireCurve.getPointAt(t).toArray());dots.setMatrixAt(i,mm)}dots.instanceMatrix.needsUpdate=true}
+ /* clouds & rain */
+ const wind=S.fx==='wind'?40:(m>=5&&m<9?9:3);const cm=new THREE.Matrix4(),cq=new THREE.Quaternion();const nC=Math.round(clamp(S.cloud,0,1)*CN);clouds.count=nC;
+ for(let i=0;i<nC;i++){const p=cloudP[i];p[2]-=wind*dt*(.6+p[3]*.3);if(p[2]<-450)p[2]=450;cm.compose(tmpV.set(p[0],p[1]-S.rain*25,p[2]),cq,new THREE.Vector3(p[3],p[3]*(1+S.rain*.4),p[3]));clouds.setMatrixAt(i,cm)}clouds.instanceMatrix.needsUpdate=true;
+ clouds.material.color.setRGB(lerp(1,.45,S.rain),lerp(1,.47,S.rain),lerp(1,.5,S.rain)).multiplyScalar(.35+day*.65);
+ const nR=Math.floor(S.rain*RD);rainG.setDrawRange(0,nR*2);rain.visible=nR>0;
+ if(nR>0){const cx=camera.position.x,cy=camera.position.y,cz=camera.position.z;for(let i=0;i<nR;i++){const o=i*6;let y=rainA[o+1]-dt*(48+i%7*3);let x=rainA[o],z=rainA[o+2];if(y<cy-25||Math.abs(x-cx)>70||Math.abs(z-cz)>70){y=cy+20+Math.random()*30;x=cx+(Math.random()-.5)*140;z=cz+(Math.random()-.5)*140}rainA[o]=x;rainA[o+1]=y;rainA[o+2]=z;rainA[o+3]=x+.15;rainA[o+4]=y-1.3;rainA[o+5]=z}rainG.attributes.position.needsUpdate=true}
+ rain.material.color.setRGB(.6+day*.25,.7+day*.2,.8+day*.15);
+ if(vapour.visible){for(let i=0;i<300;i++){vapA[i*3+1]+=dt*(4+i%5);if(vapA[i*3+1]>70)vapA[i*3+1]=1}vapG.attributes.position.needsUpdate=true}
+ /* audio */
+ if(AC&&soundOn){rainGain.gain.value=S.rain*.25;const dd=Math.hypot(camera.position.x,camera.position.z+135);spillGain.gain.value=clamp(S.gates*f*.12*(1-dd/200),0,.4);chirpT-=dt;if(chirpT<0&&day>.5&&S.rain<.3){chirp();chirpT=1+Math.random()*4}}else if(AC){rainGain.gain.value=0;spillGain.gain.value=0}
+ /* scenery anims */
+ const arm=netG.userData.arm;arm.rotation.x=Math.sin(S.simT*.35)*.12;
+ boat.position.set(-60+Math.sin(S.simT*.02)*120,S.sea+.4+Math.sin(S.simT*1.3)*.08,300+Math.cos(S.simT*.02)*14);boat.rotation.y=Math.atan2(Math.cos(S.simT*.02)*120,-Math.sin(S.simT*.02)*14)
+ flag.rotation.y=Math.sin(S.simT*2)*.2;
+ starObjs.forEach(o=>{if(!o.visible)return;o.rotation.y+=dt*1.6;o.position.y=o.userData.y+Math.sin(S.simT*2+o.userData.i)*.3});
+ for(const k in NPC){const n=NPC[k];n.h.al.rotation.x=Math.sin(S.simT*1.5+n.x)*.12;n.h.g.position.y=(k==='meera'?CREST:ground(n.x,n.z))+Math.sin(S.simT*2+n.z)*.015}
+ /* player */
+ if(!S.tour)movePlayer(dt);
+ VEH.forEach(v=>v.hl.material.color.setHex(night>.4?0xfff2b0:0xcfc7a0));
+ if(S.mode==='boat'){canoe.position.set(P.x,waterAt(P.x,P.z)+.15,P.z);canoe.rotation.y=P.face}else canoe.position.set(CANOE.x,Math.max(waterAt(CANOE.x,CANOE.z),ground(CANOE.x,CANOE.z))+.15,CANOE.z);
+ /* camera */
+ if(S.tour&&tw){tw.t=Math.min(1,tw.t+dt/2.6);const e=tw.t<.5?4*tw.t**3:1-(-2*tw.t+2)**3/2;camera.position.lerpVectors(tw.from,tw.to,e);camLook.lerpVectors(tw.fromL,tw.toL,e);const dr=S.simT*.15;camera.position.x+=Math.sin(dr)*2*e;camera.position.y+=Math.sin(dr*1.3)*1*e;camera.position.y=Math.max(camera.position.y,ground(camera.position.x,camera.position.z)+4);camera.lookAt(camLook)}
+ else{const d=P.dist,yaw=P.cyaw,pt=P.cpitch;const tgt=tmpV.set(P.x,P.y+(S.mode==='drive'?2:1.7),P.z);const want=new THREE.Vector3(P.x+Math.sin(yaw)*Math.cos(pt)*d,P.y+1.7+Math.sin(pt)*d,P.z+Math.cos(yaw)*Math.cos(pt)*d);want.y=Math.max(want.y,ground(want.x,want.z)+1.2);camera.position.lerp(want,1-Math.exp(-dt*7));camLook.lerp(tgt,1-Math.exp(-dt*10));camera.lookAt(camLook)}
+ /* labels */
+ if(LABELS.length){const w=innerWidth,h=innerHeight;LABELS.forEach(L=>{tmpV.copy(L.v).project(camera);if(tmpV.z>1||Math.abs(tmpV.x)>1.1||Math.abs(tmpV.y)>1.1){L.e.style.display='none';return}L.e.style.display='';L.e.style.transform=`translate(${(tmpV.x*.5+.5)*w}px,${(-tmpV.y*.5+.5)*h}px)`})}
+ /* ui */
+ if(frame%3===0){wT.draw();wS.draw();if(!S.tour){drawMini();$('#place').textContent=placeName()}damUI()}
+ if(SAVE.q[2]===1&&!S.tour){if(S.res>RED||S.boostSm>2.05)qTimer=0;else qTimer+=dt;if(qTimer>=60)finishQ(2)}
+ renderer.render(scene,camera)}
+
+function movePlayer(dt){let ix=0,iz=0;if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;ix+=jx;iz+=jy;
+ const busy=!$('#dialog').hidden;if(busy){ix=iz=0}
+ if(S.mode==='drive'){drive(dt,ix,iz);around();return}
+ const len=Math.hypot(ix,iz);const running=keys.ShiftLeft||keys.ShiftRight||run;const sp=S.mode==='boat'?8:(running?15:6.5);
+ let mv=0;if(len>.05){const n=Math.min(1,len),fx=ix/len,fz=iz/len;const yaw=P.cyaw;const dx=(fx*Math.cos(yaw)+fz*Math.sin(yaw)),dz=(-fx*Math.sin(yaw)+fz*Math.cos(yaw));
+  const tf=Math.atan2(dx,dz);let df=tf-P.face;df=Math.atan2(Math.sin(df),Math.cos(df));P.face+=df*Math.min(1,dt*12);
+  const step=sp*n*dt,nx=P.x+dx*step,nz=P.z+dz*step;if(canStand(nx,P.z)){P.x=nx;mv+=1}if(canStand(P.x,nz)){P.z=nz;mv+=1}
+  if(iz<-.3&&dragId===null)P.cyaw+=Math.atan2(Math.sin(P.face+Math.PI-P.cyaw),Math.cos(P.face+Math.PI-P.cyaw))*dt*.6*n}
+ if(S.mode==='boat'){P.y=waterAt(P.x,P.z)+.35}else{const gy=walkY(P.x,P.z);P.vy-=22*dt;P.y+=P.vy*dt;if(P.y<=gy){P.y=gy;P.vy=0}else if(P.vy===0&&P.y>gy)P.y=gy}
+ kid.g.position.set(P.x,P.y,P.z);kid.g.rotation.y=P.face;
+ const sp2=mv&&len>.05?(running?1.6:1):0;P.phase+=dt*(running?13:8)*(sp2?1:0);const sw=S.mode==='boat'?0:Math.sin(P.phase)*.7*Math.min(1,sp2);
+ kid.l.rotation.x=sw;kid.r.rotation.x=-sw;kid.al.rotation.x=-sw*.8;kid.ar.rotation.x=sw*.8;if(S.mode==='boat'){kid.l.rotation.x=kid.r.rotation.x=-1.3;kid.al.rotation.x=-.8+Math.sin(S.simT*4)*.6*Math.min(1,len)}
+ around()}
+const PV=new THREE.Vector3();
+function around(){PV.set(P.x,P.y,P.z);
+ starObjs.forEach(o=>{if(o.visible&&o.position.distanceTo(PV)<(S.mode==='drive'?4:2.8)){o.visible=false;SAVE.stars.push(o.userData.i);persist();renderQ();ding();toast(`<b>Knowledge star ${SAVE.stars.length}/12!</b> ${STARS[o.userData.i][3]}`,6000)}});
+ const pr=$('#prompt'),key=document.body.classList.contains('touch')?'Use':'E';
+ if(S.mode==='drive'){nearAct=null;pr.innerHTML=`<kbd>${key}</kbd>Get out · <kbd>${document.body.classList.contains('touch')?'Horn':'H'}</kbd>Horn`;pr.classList.add('on');return}
+ nearAct=null;let bd=1e9;ACTS.forEach(a=>{if(a.walkOnly&&S.mode!=='walk')return;const p=a.p();const d=Math.hypot(P.x-p.x,P.z-p.z);if(d<a.r&&d<bd&&Math.abs((a.id==='meera'||a.id==='kiosk'?CREST:P.y)-P.y)<6){bd=d;nearAct=a}});
+ if(nearAct&&$('#dialog').hidden){const l=typeof nearAct.label==='function'?nearAct.label():nearAct.label;pr.innerHTML=`<kbd>${key}</kbd>${l}`;pr.classList.add('on')}else pr.classList.remove('on')}
+
+/* ---------- auto-rickshaw ---------- */
+function makeAuto(body,top){const g=new THREE.Group();g.rotation.order='YXZ';const M=c=>new THREE.MeshLambertMaterial({color:c});
+ const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;g.add(m);return m};
+ const bm=M(body),tm=M(top),dark=M(0x1b1b1b),chrome=M(0xb8b8b8);
+ add(new THREE.BoxGeometry(1.5,.22,2.7),dark,0,.42,-.1);
+ add(new THREE.BoxGeometry(1.46,.62,1.55),bm,0,.82,-.55);
+ add(new THREE.BoxGeometry(.95,1.05,.55),bm,0,.95,1.05);
+ add(new THREE.BoxGeometry(1.55,.12,2.15),tm,0,2.02,-.2);
+ add(new THREE.BoxGeometry(1.5,1.05,.08),tm,0,1.5,-1.27);
+ for(const s of[-1,1]){add(new THREE.BoxGeometry(.07,1.1,.07),dark,s*.7,1.5,.82);add(new THREE.BoxGeometry(.08,.5,1.5),tm,s*.74,1.75,-.45)}
+ add(new THREE.BoxGeometry(1.3,.75,.04),new THREE.MeshLambertMaterial({color:0xbfe3f0,transparent:true,opacity:.45}),0,1.55,.84);
+ add(new THREE.BoxGeometry(1.1,.06,.06),chrome,0,1.2,.6);
+ add(new THREE.BoxGeometry(1.3,.38,.55),M(0x3a2a1e),0,1.2,-.85);
+ const hl=add(new THREE.SphereGeometry(.13,10,8),new THREE.MeshBasicMaterial({color:0xfff2b0}),0,1.15,1.34);
+ const wg=new THREE.CylinderGeometry(.32,.32,.2,14);wg.rotateZ(Math.PI/2);
+ const wheels=[[0,1.15],[-.72,-.85],[.72,-.85]].map(([x,z])=>add(wg,dark,x,.32,z));
+ add(new THREE.BoxGeometry(.5,.06,.5),chrome,0,.34,1.15);
+ return{g,wheels,hl}}
+const VEH=[[ -4,roadZ(-4)+2.5,Math.PI/2,0x1b1b1b,0xf2c230],[86,60,Math.PI,0x2b6b3a,0xf2c230],[-96,-96,Math.PI*1.1,0x1b1b1b,0xf2c230]].map(([x,z,h,b,t])=>{const a=makeAuto(b,t);a.x=x;a.z=z;a.h=h;a.v=0;scene.add(a.g);placeAuto(a);return a});
+function placeAuto(a){const fx=Math.sin(a.h),fz=Math.cos(a.h);const y=walkY(a.x,a.z),yF=walkY(a.x+fx*1.2,a.z+fz*1.2),yB=walkY(a.x-fx*1.2,a.z-fz*1.2),yL=walkY(a.x+fz*.7,a.z-fx*.7),yR=walkY(a.x-fz*.7,a.z+fx*.7);
+ a.g.position.set(a.x,Math.max(y,(yF+yB)/2),a.z);a.g.rotation.set(-Math.atan2(yF-yB,2.4),a.h,Math.atan2(yL-yR,1.4)*.6)}
+let curV=null,eng=null;
+function canDrive(x,z){if(Math.abs(x)>336||Math.abs(z)>336)return false;const wy=walkY(x,z);if(waterAt(x,z)-wy>.7)return false;return !colliders.some(c=>Math.abs(x-c.x)<c.hw+.9&&Math.abs(z-c.z)<c.hd+.9)}
+function enterAuto(a){if(S.mode!=='walk')return;curV=a;S.mode='drive';a.v=0;scene.remove(kid.g);a.g.add(kid.g);kid.g.position.set(0,.45,.35);kid.g.rotation.set(0,0,0);kid.l.rotation.x=kid.r.rotation.x=-1.4;kid.al.rotation.x=kid.ar.rotation.x=-1.1;P.dist=Math.max(P.dist,13);$('#speedo').hidden=false;startEngine();toast('Drive with <b>W A S D</b> (or the joystick). <b>Shift</b> for a boost. Press <b>E</b> to get out.',5000)}
+function exitAuto(){const a=curV;if(!a)return;const fx=Math.sin(a.h),fz=Math.cos(a.h);const tries=[[fz*1.8,-fx*1.8],[-fz*1.8,fx*1.8],[-fx*2.4,-fz*2.4],[fx*2.6,fz*2.6]];
+ for(const[dx,dz]of tries){const x=a.x+dx,z=a.z+dz;if(canStand(x,z)){a.g.remove(kid.g);scene.add(kid.g);S.mode='walk';curV=null;a.v=0;P.x=x;P.z=z;P.y=walkY(x,z);P.vy=0;P.face=a.h;$('#speedo').hidden=true;stopEngine();return}}toast('No room to get out here. Drive a little further.')}
+function drive(dt,ix,iz){const a=curV,thr=-iz,boost=keys.ShiftLeft||keys.ShiftRight||run;const vmax=boost?30:20;
+ if(Math.abs(thr)>.05){const acc=(Math.sign(thr)!==Math.sign(a.v)&&Math.abs(a.v)>.5)?22:(boost?13:9);a.v+=thr*acc*dt}else a.v*=Math.max(0,1-dt*.9);
+ a.v=clamp(a.v,-7,vmax);if(Math.abs(a.v)<.05&&Math.abs(thr)<.05)a.v=0;
+ a.h+=-ix*clamp(a.v/5,-1,1)*1.7*dt;
+ const fx=Math.sin(a.h),fz=Math.cos(a.h);const nx=a.x+fx*a.v*dt,nz=a.z+fz*a.v*dt;const nose=Math.sign(a.v)*1.4;
+ if(canDrive(nx+fx*nose,nz+fz*nose)&&canDrive(nx,nz)){a.x=nx;a.z=nz}else{if(Math.abs(a.v)>6)bump();a.v=-a.v*.25}
+ placeAuto(a);a.wheels.forEach(w=>w.rotation.x+=a.v*dt/.32);
+ P.x=a.x;P.z=a.z;P.y=a.g.position.y;P.face=a.h;
+ if(dragId===null)P.cyaw+=Math.atan2(Math.sin(a.h+Math.PI-P.cyaw),Math.cos(a.h+Math.PI-P.cyaw))*dt*2.2;
+ $('#speedo').innerHTML=`<b>${Math.round(Math.abs(a.v)*3.6)}</b> km/h`;
+ if(eng){eng.o.frequency.value=48+Math.abs(a.v)*5.5;eng.g.gain.value=soundOn?.05+Math.min(.05,Math.abs(thr)*.05):0}}
+function startEngine(){if(!AC||!soundOn)return;try{const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=48;f.type='lowpass';f.frequency.value=380;g.gain.value=.05;o.connect(f);f.connect(g);g.connect(AC.destination);o.start();eng={o,g}}catch(e){}}
+function stopEngine(){if(eng){try{eng.o.stop()}catch(e){}eng=null}}
+function horn(){if(S.mode!=='drive'||!AC||!soundOn)return;[420,520].forEach(fq=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='square';o.frequency.value=fq;g.gain.setValueAtTime(.06,t);g.gain.setValueAtTime(.06,t+.18);g.gain.linearRampToValueAtTime(0,t+.24);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.26)})}
+function bump(){if(!AC||!soundOn)return;const s=AC.createBufferSource();s.buffer=AC._buf;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=300;const g=AC.createGain(),t=AC.currentTime;g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);s.connect(f);f.connect(g);g.connect(AC.destination);s.start();s.stop(t+.35)}
+VEH.forEach((a,i)=>ACTS.push({id:'auto'+i,walkOnly:true,p:()=>({x:a.x,z:a.z}),r:3.6,label:'Ride the auto-rickshaw',fn(){enterAuto(a)}}));
+
+/* ---------- start ---------- */
+paintTerrain(interp(LUSH,S.month));updatePaddy();renderQ();
+camera.position.set(P.x+8,P.y+20,P.z+30);camLook.set(P.x,P.y,P.z);
+P.cyaw=Math.PI*0.15;
+const go=$('#go');go.disabled=false;go.textContent='Enter the village';go.focus();
+go.onclick=()=>{$('#start').hidden=true;$('#hud').hidden=false;initAudio();toast('Welcome! It is a misty <b>January</b> morning. Try turning the <b>season wheel</b> to July.',6000)};
+window.NG={S,P,VEH,VO,enterAuto};
+let deferredP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredP=e;$('#inst').hidden=false});
+$('#instB').onclick=async()=>{if(!deferredP)return;deferredP.prompt();try{await deferredP.userChoice}catch(e){}deferredP=null;$('#inst').hidden=true};
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#iosH').hidden=false;
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+tick();
+}
+</script>
+</body>
+</html>

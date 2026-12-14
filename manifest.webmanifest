@@ -1,0 +1,30 @@
+{
+ "name": "Nammude Gramam · നമ്മുടെ ഗ്രാമം",
+ "short_name": "Nammude Gramam",
+ "description": "A walkable Kerala village for kids to explore and learn: water cycle, dams, rice farming and more, with Malayalam and English voiceovers.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0f2219",
+ "theme_color": "#2f6b3a",
+ "lang": "ml",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
